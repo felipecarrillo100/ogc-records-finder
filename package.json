@@ -1,0 +1,46 @@
+{
+  "name": "ogc-records-finder",
+  "version": "0.0.1",
+  "private": true,
+  "description": "A read-only OGC API – Records client for browsers and Node: connect, find catalogs, search, count, filter with CQL2, and turn record links into ranked access options.",
+  "keywords": ["ogc", "ogc-api", "records", "catalog", "metadata", "cql2", "geospatial"],
+  "license": "MIT",
+  "type": "module",
+  "engines": {"node": ">=20"},
+  "sideEffects": false,
+  "files": ["lib/", "src/", "README.md", "CHANGELOG.md", "LICENSE", "api/"],
+  "main": "./lib/index.js",
+  "types": "./lib/index.d.ts",
+  "exports": {
+    ".": {"types": "./lib/index.d.ts", "import": "./lib/index.js", "default": "./lib/index.js"},
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "clean": "node -e \"require('fs').rmSync('lib',{recursive:true,force:true})\"",
+    "typecheck:library": "tsc -p tsconfig.json --noEmit && tsc -p test/tsconfig.json --noEmit",
+    "typecheck": "npm run typecheck:library",
+    "build": "npm run clean && tsc -p tsconfig.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:live": "vitest run --config vitest.live.config.ts",
+    "test:coverage": "vitest run --coverage",
+    "lint": "eslint . && publint",
+    "verify": "npm run typecheck && npm test && npm run build && npm run lint",
+    "verify:library": "npm run typecheck:library && npm test && npm run build && npm run lint",
+    "docs": "typedoc",
+    "docs:check": "typedoc --emit none --treatValidationWarningsAsErrors",
+    "prepublishOnly": "npm run verify"
+  },
+  "peerDependencies": {"ogc-cql2": "^1.7.0"},
+  "devDependencies": {
+    "@types/node": "^22.20.5",
+    "@vitest/coverage-v8": "^4.1.12",
+    "eslint": "^10.16.0",
+    "ogc-cql2": "^1.7.0",
+    "publint": "^0.3.25",
+    "typedoc": "^0.28.20",
+    "typescript": "~5.7.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^4.1.12"
+  }
+}
