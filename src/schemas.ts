@@ -146,6 +146,58 @@ export interface FacetDefinition {
     original: unknown;
 }
 
+/** One group of a facet result: a value (or a range) and how many records fall in it. */
+export interface FacetBucket {
+    /** The value as the server sent it: a term, a number written as text, a range label. */
+    value: string;
+    /** How many records are in the group. */
+    count: number;
+    /** The start of a range (histogram buckets), as sent. */
+    min?: string;
+    /** The end of a range, as sent. */
+    max?: string;
+}
+
+/** A facet computed for one search, as returned with the page (OGC API Records Part 2, a draft). */
+export interface FacetResult {
+    /** The facet's name. */
+    id: string;
+    /** `term`, `histogram`, `filter`, or what the server calls it. */
+    type: string;
+    /** The property it groups by, when the server says. */
+    property?: string;
+    /** The groups, in the server's order. */
+    buckets: FacetBucket[];
+    /** True when the server says there are more groups than it returned. */
+    more?: boolean;
+    /** The facet as the server sent it, with its own `x-` members. */
+    original: unknown;
+}
+
+/**
+ * Reads the `facets` member of a search answer. Servers that do not compute facets have none, and then this is `undefined`. A facet that is
+ * not an object, or has no buckets array, is left out. The members it does not know stay in `original`.
+ */
+export function readFacetResults(doc: unknown): FacetResult[] | undefined {
+    const list = isObj(doc) && isObj(doc.facets) ? doc.facets : undefined;
+    if (!list) return undefined;
+    const out: FacetResult[] = [];
+    for (const [id, raw] of Object.entries(list)) {
+        if (!isObj(raw) || !Array.isArray(raw.buckets)) continue;
+        const buckets: FacetBucket[] = [];
+        for (const b of raw.buckets) {
+            if (!isObj(b) || (typeof b.count !== "number") || b.value === undefined || b.value === null) continue;
+            buckets.push({value: String(b.value), count: b.count, ...(b.min !== undefined ? {min: String(b.min)} : {}), ...(b.max !== undefined ? {max: String(b.max)} : {})});
+        }
+        out.push({
+            id, type: typeof raw.type === "string" ? raw.type : "unknown", buckets, original: raw,
+            ...(typeof raw.property === "string" ? {property: raw.property} : {}),
+            ...(typeof raw.more === "boolean" ? {more: raw.more} : {}),
+        });
+    }
+    return out.length ? out : undefined;
+}
+
 /** The result of {@link facets}. */
 export interface FacetList {
     /** True when the server answered with a facets document that lists at least one facet. */
@@ -159,8 +211,8 @@ export interface FacetList {
 }
 
 /**
- * Reads the facets a catalog says it can compute (OGC API Records Part 2, a draft). Only the definitions are read: none of the servers we
- * recorded returns facet values with a search, so no bucket model exists yet. A server without the document gives `available: false`.
+ * Reads the facets a catalog says it can compute (OGC API Records Part 2, a draft): the definitions. The values come with a search, as
+ * `page.facets`, on the servers that compute them (GeoNetwork 5 does, by default). A server without the document gives `available: false`.
  */
 export async function facets(connection: Connection, catalog: Catalog | string, options: SchemaOptions = {}): Promise<FacetList> {
     const url = urlOf(connection, catalog, "facets");

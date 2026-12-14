@@ -9,7 +9,7 @@ import {note, type Note} from "./notes.js";
 import {countMissing, readRecord, type MissingCounts, type RecordItem} from "./record.js";
 import {isUnavailable, probe, skippedNote, unavailableError, type Capability} from "./capabilities.js";
 import {filterRecords, filterToText, operatorsOf} from "./filter.js";
-import {queryables, sortables} from "./schemas.js";
+import {queryables, readFacetResults, sortables, type FacetResult} from "./schemas.js";
 import {applyLocal, localFilterOf, type LocalFilter} from "./local.js";
 import {profileOf} from "./state.js";
 import {buildSearchUrl, type SearchRequest} from "./request.js";
@@ -75,6 +75,8 @@ export interface Page {
     totals: PageTotals;
     /** What was tolerated or found while reading the page. */
     notes: Note[];
+    /** The facets the server computed for this search, when it returns them with the page (GeoNetwork 5 does). Totals over the whole result, not over the page. */
+    facets?: FacetResult[];
 }
 
 /** Options of a search. */
@@ -171,6 +173,7 @@ async function readPage(connection: Connection, url: string, params: string[], c
     return {
         records, numberReturned: returned, next, request: {method: "GET", url: response.url}, curl: curlFor(response.url),
         plan: {atServer: params, here}, missing: countMissing(records), totals, notes,
+        ...(readFacetResults(data) ? {facets: readFacetResults(data)!} : {}),
         ...(matched !== undefined ? {numberMatched: matched} : {}),
         ...(matched === MAX_NUMBER_MATCHED ? {numberMatchedIsLowerBound: true} : {}),
     };

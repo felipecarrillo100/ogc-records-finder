@@ -2,7 +2,9 @@
 
 All notable changes to `ogc-records-finder` are written here. Versions `0.x.x` are flexible and may break without notice; the API is frozen from `1.0.0`.
 
-## Unreleased
+## 0.1.0 (2026-12-14)
+
+The first version. Known limits: no collection search, no crawling of `child` links, no `filter-crs`, no POST filter, no default sort list, and facets are only read where a server returns them (see `docs/research/review-0.1.0.md`).
 
 - Repository, tooling and test bed (Phase 0).
 - Transport (Phase 1): `createTransport` with an injected `fetch`, `AbortSignal`, timeouts, `proxify`, and credentials sent only to the connection's origin and an allow-list.
@@ -27,4 +29,4 @@ All notable changes to `ogc-records-finder` are written here. Versions `0.x.x` a
 - `queryables`, `sortables` and `facets` (definitions): optional documents read as plain data; an absent one is a result with a note. Sortables decide `sortby` when published.
 - Tolerance `filter.bbox-literal`: a `BBOX(...)` literal is written as a polygon.
 - Docs: `filtering`. Probe recordings for the filter operators on eight servers (`test/fixtures/probes-filter`).
-
+- Facet values (Phase 6): `page.facets` reads the `facets` member a server returns with a search (GeoNetwork 5 does), as `FacetResult` with `buckets`; `readFacetResults`. The earlier statement that no server returns them was wrong.

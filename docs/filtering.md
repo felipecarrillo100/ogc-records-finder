@@ -17,9 +17,22 @@ show(q.available, s.available, f.available, q.notes);
 |---|---|---|
 | `queryables` | The properties a filter may use: `name`, `kind` (`string`, `number`, `integer`, `boolean`, `date`, `datetime`, `geometry`, `array`, `object`, `unknown`), `type`, `format`, `title`, `description`, `enum`, `role`; and the document as sent. | `available: false` with `schema.absent` (404), `schema.not-json` (XML or HTML), `schema.failed` (5xx), `schema.refused` (other 4xx), `schema.not-a-schema`, or `schema.no-properties`. A `401`, `403` or `429` is thrown. |
 | `sortables` | The same shape, for `sortby`. | The same notes. |
-| `facets` | The facets a catalog says it can compute (Part 2 is a draft): `id`, `type`, `property`, `bucketCount`, `sortedBy`, and the facet as sent. Definitions only. | The same notes, plus `schema.no-facets`. |
+| `facets` | The facets a catalog says it can compute (Part 2 is a draft): `id`, `type`, `property`, `bucketCount`, `sortedBy`, and the facet as sent. These are the definitions; the values come with a search (below). | The same notes, plus `schema.no-facets`. |
 
-No server we recorded returns facet **values** with a search, so there is no bucket model yet. It comes when a server shows what it sends.
+### Facet values
+
+A server that computes facets returns them with the page. GeoNetwork 5 does, by default; none of the other seven we recorded sends them unasked. They are on
+`page.facets`: each has `id`, `type` (`term`, `histogram`, `filter`), `property`, `buckets` (`value`, `count`, and `min` and `max` for a range) and
+`more`. Values are kept as the server wrote them (a histogram's `value` is a number written as text), and the facet as sent is in `original`.
+They count the whole result, not the page. The library does not ask for facets: how a client requests them is in a draft that no server we
+recorded follows, so only what a server volunteers is read.
+
+```ts
+import {search} from "ogc-records-finder";
+
+const first = await search(connection, catalogId, {q: "water"}).first();
+for (const f of first.facets ?? []) show(f.id, f.type, f.buckets.map((b) => `${b.value}: ${b.count}`));
+```
 
 ## Filtering
 
