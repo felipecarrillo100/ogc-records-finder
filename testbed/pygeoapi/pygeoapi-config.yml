@@ -1,0 +1,67 @@
+# Local pygeoapi for the Records test bed. Its public base URL is a placeholder that the proxy swaps for the address
+# the client used (see proxy/server.mjs), so every link a client follows stays inside the proxy.
+server:
+    bind:
+        host: 0.0.0.0
+        port: 5000
+    url: http://pygeoapi.upstream
+    mimetype: application/json; charset=UTF-8
+    encoding: utf-8
+    gzip: false
+    languages:
+        - en-US
+    # a deliberate, small cap so paging past it is tested; the public demo's is 10
+    limits:
+        default_items: 10
+        max_items: 50
+    map:
+        url: https://tile.openstreetmap.org/{z}/{x}/{y}.png
+        attribution: '&copy; OpenStreetMap contributors'
+    pretty_print: false
+
+logging:
+    level: WARNING
+
+metadata:
+    identification:
+        title:
+            en: Records test bed (pygeoapi)
+        description:
+            en: Local pygeoapi serving generated seed records. Not a real catalog.
+        keywords:
+            en:
+                - test
+        keywords_type: theme
+        terms_of_service: https://creativecommons.org/licenses/by/4.0/
+        url: https://example.org
+    license:
+        name: CC-BY 4.0 license
+        url: https://creativecommons.org/licenses/by/4.0/
+    provider:
+        name: Test bed
+        url: https://example.org
+    contact:
+        name: Nobody
+        email: nobody@example.org
+
+resources:
+    seed:
+        type: collection
+        title:
+            en: Seed records
+        description:
+            en: Generated records covering the shapes the field showed (with and without geometry or time, odd ids, many link kinds).
+        keywords:
+            en:
+                - test
+        extents:
+            spatial:
+                bbox: [-180, -90, 180, 90]
+                crs: http://www.opengis.net/def/crs/OGC/1.3/CRS84
+        providers:
+            - type: record
+              name: TinyDBCatalogue
+              data: /data/records.tinydb
+              id_field: externalId
+              time_field: created
+              title_field: title

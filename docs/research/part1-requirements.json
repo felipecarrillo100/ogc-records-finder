@@ -1,0 +1,2567 @@
+[
+ {
+  "kind": "req",
+  "anchor": "req_record-core_mandatory-properties-record",
+  "title": "Requirement 1",
+  "identifier": "/req/record-core/mandatory-properties-record",
+  "includedIn": "Requirements class 1: http://www.opengis.net/spec/ogcapi-records-1/1.0/req/record-core",
+  "statements": [
+   {
+    "label": "A",
+    "text": "Each record in a response SHALL contain all the mandatory properties listed in Table 8."
+   },
+   {
+    "label": "B",
+    "text": "The identifier of a record (id) cannot be NULL or the empty string."
+   }
+  ]
+ },
+ {
+  "kind": "per",
+  "anchor": "per_record-core_common-mark",
+  "title": "Permission 1",
+  "identifier": "/per/record-core/common-mark",
+  "includedIn": "",
+  "statements": [
+   {
+    "label": "A",
+    "text": "For any description member in a record, CommonMark MAY be used for a rich text representation."
+   }
+  ]
+ },
+ {
+  "kind": "per",
+  "anchor": "per_record-core_additional-properties-record",
+  "title": "Permission 2",
+  "identifier": "/per/record-core/additional-properties-record",
+  "includedIn": "",
+  "statements": [
+   {
+    "label": "A",
+    "text": "Each record in a response MAY contain zero or more of the optional properties listed in Table 8 and Table 9."
+   },
+   {
+    "label": "B",
+    "text": "Each record in a response MAY contain any number of additional properties not listed in Table 8 and Table 9. The meaning of these additional properties is not specified in this document."
+   }
+  ]
+ },
+ {
+  "kind": "rec",
+  "anchor": "rec_record-core_extensions",
+  "title": "Recommendation 1",
+  "identifier": "/rec/record-core/extensions",
+  "includedIn": "",
+  "statements": [
+   {
+    "label": "A",
+    "text": "If the core record is extended with additional properties, the requirements of the extension SHOULD be formally published."
+   },
+   {
+    "label": "B",
+    "text": "The formal publication SHOULD define an identifier that can be included in the conformsTo list to allow clients to identify that the record has been extended according to the requirements defined in the publication."
+   },
+   {
+    "label": "C",
+    "text": "The identifier SHOULD be an active identifier (e.g., an URL) that resolves to this publication or eventually leads to it through intermediate resources."
+   },
+   {
+    "label": "D",
+    "text": "The formal publication SHOULD include requirements about any formal vocabularies that SHOULD be used to populate core and extension record properties."
+   }
+  ]
+ },
+ {
+  "kind": "rec",
+  "anchor": "rec_record-core_type",
+  "title": "Recommendation 2",
+  "identifier": "/rec/record-core/type",
+  "includedIn": "",
+  "statements": [
+   {
+    "label": "A",
+    "text": "A record SHOULD include the type property to indicate the nature or genre of the resource that the record is describing."
+   },
+   {
+    "label": "B",
+    "text": "The list of codes that can occur in records of a catalog for the property type SHOULD use a formal, controlled vocabulary defined by an organization (e.g., ISO), or a community of interest/domain (e.g., WMO)."
+   },
+   {
+    "label": "C",
+    "text": "The list of codes that can occur in records of a catalog for the property type SHOULD be listed as enum values in the API definition of the record schema."
+   }
+  ]
+ },
+ {
+  "kind": "per",
+  "anchor": "per_record-core_type",
+  "title": "Permission 3",
+  "identifier": "/per/record-core/type",
+  "includedIn": "",
+  "statements": [
+   {
+    "label": "A",
+    "text": "The list of codes that can occur in records of a catalog for the property type MAY use vocabularies found in the OGC Definitions server. A subset of common examples can be found in Annex C."
+   }
+  ]
+ },
+ {
+  "kind": "rec",
+  "anchor": "rec_record-core_title",
+  "title": "Recommendation 3",
+  "identifier": "/rec/record-core/record-title",
+  "includedIn": "",
+  "statements": [
+   {
+    "label": "A",
+    "text": "A record SHOULD include the title property to provide a human-readable name for the resource that the record describes and also to provide a target of possible text searches of the catalog."
+   }
+  ]
+ },
+ {
+  "kind": "rec",
+  "anchor": "rec_record-core_description",
+  "title": "Recommendation 4",
+  "identifier": "/rec/record-core/record-description",
+  "includedIn": "",
+  "statements": [
+   {
+    "label": "A",
+    "text": "A record SHOULD include the description property to provide a free-text description of the resource that the record describes."
+   }
+  ]
+ },
+ {
+  "kind": "per",
+  "anchor": "per_record-core_geometry",
+  "title": "Permission 4",
+  "identifier": "/per/record-core/geometry",
+  "includedIn": "",
+  "statements": [
+   {
+    "label": "A",
+    "text": "Specific communities of interest and/or use cases MAY alter this obligation and make the geometry property mandatory."
+   }
+  ]
+ },
+ {
+  "kind": "rec",
+  "anchor": "rec_record-core_time",
+  "title": "Recommendation 5",
+  "identifier": "/rec/record-core/time",
+  "includedIn": "",
+  "statements": [
+   {
+    "label": "A",
+    "text": "A record SHOULD include a time property that indicates the temporal aspect of the resource that the record describes."
+   },
+   {
+    "label": "B",
+    "text": "If temporal information about the resource is not available then the time property SHOULD, even though it is optional, still be included in the record and its value SHOULD be set to null."
+   }
+  ]
+ },
+ {
+  "kind": "req",
+  "anchor": "req_record-core_time-instant",
+  "title": "Requirement 2",
+  "identifier": "/req/record-core/time-instant",
+  "includedIn": "Requirements class 1: http://www.opengis.net/spec/ogcapi-records-1/1.0/req/record-core",
+  "statements": [
+   {
+    "label": "A",
+    "text": "If the time object in a record includes a date member, the value SHALL conform to RFC 3339 (Date and Time on the Internet: Timestamps) and match the production rule full-date."
+   },
+   {
+    "label": "B",
+    "text": "If the time object in a record includes a timestamp member, the value SHALL conform to RFC 3339 (Date and Time on the Internet: Timestamps) and match the production rule date-time."
+   }
+  ]
+ },
+ {
+  "kind": "per",
+  "anchor": "per_record-core_temporal-comparison",
+  "title": "Permission 5",
+  "identifier": "/per/record-core/temporal-comparison",
+  "includedIn": "",
+  "statements": [
+   {
+    "label": "A",
+    "text": "date and timestamp are different datatypes and when attempting to compare them, a server MAY either return an error or it MAY cast the value(s) to compatible data types for comparison."
+   }
+  ]
+ },
+ {
+  "kind": "req",
+  "anchor": "req_record-core_time-interval",
+  "title": "Requirement 3",
+  "identifier": "/req/record-core/time-interval",
+  "includedIn": "Requirements class 1: http://www.opengis.net/spec/ogcapi-records-1/1.0/req/record-core",
+  "statements": [
+   {
+    "label": "A",
+    "text": "If the time object in a record includes an interval member, each array i.e., SHALL be a string that is a double-dot (“..”) or conforms to RFC 3339 (Date and Time on the Internet: Timestamps) and match one of the following production rules: full-date (a date) or date-time (a timestamp)."
+   },
+   {
+    "label": "B",
+    "text": "If the start is a date, the end SHALL be a date, too, or “..”."
+   },
+   {
+    "label": "C",
+    "text": "If the start is a timestamp, the end SHALL be a timestamp, too, or “..”."
+   }
+  ]
+ },
+ {
+  "kind": "req",
+  "anchor": "req_record-core_time-instant-interval",
+  "title": "Requirement 4",
+  "identifier": "/req/record-core/time-instant-interval",
+  "includedIn": "Requirements class 1: http://www.opengis.net/spec/ogcapi-records-1/1.0/req/record-core",
+  "statements": [
+   {
+    "label": "A",
+    "text": "If the time object in a record includes both a date and a timestamp member, the full-date parts SHALL be identical."
+   },
+   {
+    "label": "B",
+    "text": "If the time object in a record includes both a timestamp and an interval member with start/end dates, the interval SHALL contain the date of the timestamp."
+   },
+   {
+    "label": "C",
+    "text": "If the time object in a record includes both a timestamp and an interval member with start/end timestamps, the interval SHALL contain the timestamp."
+   },
+   {
+    "label": "D",
+    "text": "If the time object in a record includes both a date and an interval member with start/end dates, the interval SHALL contain the date."
+   },
+   {
+    "label": "E",
+    "text": "If the time object in a record includes both a date and an interval member with start/end timestamps, the interval SHALL include timestamps on the date."
+   }
+  ]
+ },
+ {
+  "kind": "req",
+  "anchor": "req_record-core_time-zone",
+  "title": "Requirement 5",
+  "identifier": "/req/record-core/time-zone",
+  "includedIn": "Requirements class 1: http://www.opengis.net/spec/ogcapi-records-1/1.0/req/record-core",
+  "statements": [
+   {
+    "label": "A",
+    "text": "Timestamps in the time member in a record SHALL use UTC (“Z”) as the time zone."
+   }
+  ]
+ },
+ {
+  "kind": "rec",
+  "anchor": "rec_record-core_keywords-themes",
+  "title": "Recommendation 6",
+  "identifier": "/rec/record-core/keywords-themes",
+  "includedIn": "",
+  "statements": [
+   {
+    "label": "A",
+    "text": "Implementations SHOULD use the keywords property to provide free-form terms or tags associated with the resource(s) described by the current record."
+   },
+   {
+    "label": "B",
+    "text": "Implementations SHOULD use the themes property to enumerate 1..n concepts, and their respective knowledge organization system/controlled vocabulary, associated with the resource(s) described by the current record."
+   }
+  ]
+ },
+ {
+  "kind": "rec",
+  "anchor": "rec_record-core_format",
+  "title": "Recommendation 7",
+  "identifier": "/rec/record-core/format",
+  "includedIn": "",
+  "statements": [
+   {
+    "label": "A",
+    "text": "The value of the mediaType property should be taken from the list of IANA media types."
+   }
+  ]
+ },
+ {
+  "kind": "rec",
+  "anchor": "rec_record-core_langs",
+  "title": "Recommendation 8",
+  "identifier": "/rec/record-core/langs",
+  "includedIn": "",
+  "statements": [
+   {
+    "label": "A",
+    "text": "The language used to express text values in a record SHOULD be specified using the language property of the record."
+   },
+   {
+    "label": "B",
+    "text": "The list of other languages in which a record may be retrieved SHOULD be specified in the record using the languages property."
+   },
+   {
+    "label": "C",
+    "text": "If one or more language-specific links are included in the links section of a record (path: links) pointing to alternate language representations of this record, the language used as the hreflang value SHOULD be one of the languages listed as the value of the languages property of the record."
+   }
+  ]
+ },
+ {
+  "kind": "rec",
+  "anchor": "rec_record-core_resource-langs",
+  "title": "Recommendation 9",
+  "identifier": "/rec/record-core/resource-langs",
+  "includedIn": "",
+  "statements": [
+   {
+    "label": "A",
+    "text": "If there are one or more languages associated with the resource that a catalog record describes, those languages SHOULD be listed in the record using the resourceLanguages property."
+   }
+  ]
+ },
+ {
+  "kind": "req",
+  "anchor": "req_record-core_contact",
+  "title": "Requirement 6",
+  "identifier": "/req/record-core/contact",
+  "includedIn": "Requirements class 1: http://www.opengis.net/spec/ogcapi-records-1/1.0/req/record-core",
+  "statements": [
+   {
+    "label": "A",
+    "text": "If the contacts property is present and the logo property is included in the contact object then the link relation SHALL be icon and the media type SHALL be an image media type."
+   },
+   {
+    "label": "B",
+    "text": "If the contacts property is included and the links property is included in the contact object then the link relation about SHOULD be used for each listed link and the media type SHALL indicate the content type of the link (e.g., text/html for a company’s web page versus text/vcard for a virtual contact file)."
+   }
+  ]
+ },
+ {
+  "kind": "rec",
+  "anchor": "rec_record-core_contact",
+  "title": "Recommendation 10",
+  "identifier": "/rec/record-core/contact",
+  "includedIn": "",
+  "statements": [
+   {
+    "label": "A",
+    "text": "A contact country property SHOULD use ISO 3166-1 notation."
+   }
+  ]
+ },
+ {
+  "kind": "req",
+  "anchor": "req_record-core_license",
+  "title": "Requirement 7",
+  "identifier": "/req/record-core/license",
+  "includedIn": "Requirements class 1: http://www.opengis.net/spec/ogcapi-records-1/1.0/req/record-core",
+  "statements": [
+   {
+    "label": "A",
+    "text": "If the resource is being made available under a common license then a SPDX license identifier SHALL be used as the value of the license property."
+   },
+   {
+    "label": "B",
+    "text": "If the resource is being made available under: more than one common license with a SPDX license identifier, one or more licenses that have not been assigned a SPDX license identifier, one or more custom licenses"
+   }
+  ]
+ },
+ {
+  "kind": "req",
+  "anchor": "req_record-core_links",
+  "title": "Requirement 8",
+  "identifier": "/req/record-core/links",
+  "includedIn": "Requirements class 1: http://www.opengis.net/spec/ogcapi-records-1/1.0/req/record-core",
+  "statements": [
+   {
+    "label": "A",
+    "text": "Each record SHALL, if it is a member of a catalog, include a link (relation: collection) pointing to the catalog of which this record is a member."
+   },
+   {
+    "label": "B",
+    "text": "Only a single link (relation: collection) SHALL be included in a record. This implies that a record can only be a member of a single catalog."
+   }
+  ]
+ },
+ {
+  "kind": "rec",
+  "anchor": "rec_record-core_links",
+  "title": "Recommendation 11",
+  "identifier": "/rec/record-core/links",
+  "includedIn": "",
+  "statements": [
+   {
+    "label": "A",
+    "text": "Each record SHOULD include one or more links (relation: describes) pointing to the resource(s) that this record describes."
+   },
+   {
+    "label": "B",
+    "text": "Each record SHOULD include a link (relation: self) to itself."
+   },
+   {
+    "label": "C",
+    "text": "Each record SHOULD, if they exist, include typed links (relation: alternate) to each alternative representation of this record."
+   }
+  ]
+ },
+ {
+  "kind": "rec",
+  "anchor": "rec_record-core_links-type",
+  "title": "Recommendation 12",
+  "identifier": "/rec/record-core/links-type",
+  "includedIn": "",
+  "statements": [
+   {
+    "label": "A",
+    "text": "If there is a cannonical URI for the value of the type property of a record, a link (relation: type) to that canonical URI SHOULD be included in the links section of the record."
+   }
+  ]
+ },
+ {
+  "kind": "rec",
+  "anchor": "rec_record-core_links_iana",
+  "title": "Recommendation 13",
+  "identifier": "/rec/record-core/links_iana",
+  "includedIn": "",
+  "statements": [
+   {
+    "label": "A",
+    "text": "Links relations for links in the links or linkTermplates sections SHOULD be taked from the official IANA Link Relation Types registry."
+   }
+  ]
+ },
+ {
+  "kind": "rec",
+  "anchor": "rec_record-core_associations_relate",
+  "title": "Recommendation 14",
+  "identifier": "/rec/record-core/associations_relate",
+  "includedIn": "",
+  "statements": [
+   {
+    "label": "A",
+    "text": "Implementations SHOULD use links in the links sections to represent associations to other internal or external resources related to the current record or the resource the record is describing."
+   }
+  ]
+ },
+ {
+  "kind": "rec",
+  "anchor": "rec_record-core_associations-templated",
+  "title": "Recommendation 15",
+  "identifier": "/rec/record-core/associations-templated",
+  "includedIn": "",
+  "statements": [
+   {
+    "label": "A",
+    "text": "If access to the resource(s) requires or would be facilitated by additional context (e.g., a bounding box) then templated links SHOULD be used."
+   }
+  ]
+ },
+ {
+  "kind": "req",
+  "anchor": "req_record-core_templated-link",
+  "title": "Requirement 9",
+  "identifier": "/req/record-core/templated-link",
+  "includedIn": "Requirements class 1: http://www.opengis.net/spec/ogcapi-records-1/1.0/req/record-core",
+  "statements": [
+   {
+    "label": "A",
+    "text": "A templated link SHALL be defined by the following schema fragment: [code block]"
+   },
+   {
+    "label": "B",
+    "text": "The uriTemplate member SHALL supply the templated link URI."
+   },
+   {
+    "label": "C",
+    "text": "Substitution variables in the templated link URI SHALL have the form {variable name}."
+   }
+  ]
+ },
+ {
+  "kind": "rec",
+  "anchor": "rec_record-core_templated-link",
+  "title": "Recommendation 16",
+  "identifier": "/rec/record-core/templated-link",
+  "includedIn": "",
+  "statements": [
+   {
+    "label": "A",
+    "text": "A dictionary of substitution variable definitions SHOULD be defined for templated links."
+   },
+   {
+    "label": "B",
+    "text": "The dictionary MAY either be specified in-line in the link using the variables member or substitution variable definitions MAY be retrieved by appending the name of the variable to a base URI specified using the varBase member."
+   }
+  ]
+ },
+ {
+  "kind": "req",
+  "anchor": "req_record-core_templated-link-header",
+  "title": "Requirement 10",
+  "identifier": "/req/record-core/templated-link-header",
+  "includedIn": "Requirements class 1: http://www.opengis.net/spec/ogcapi-records-1/1.0/req/record-core",
+  "statements": [
+   {
+    "label": "A",
+    "text": "A templated link that appears in a HTTP header SHALL be encoded according to The Link-Template HTTP Header Field specification."
+   }
+  ]
+ },
+ {
+  "kind": "req",
+  "anchor": "req_record-collection_mandatory-properties-collection",
+  "title": "Requirement 11",
+  "identifier": "/req/record-collection/mandatory-properties-collection",
+  "includedIn": "Requirements class 2: http://www.opengis.net/spec/ogcapi-records-1/1.0/req/record-collection",
+  "statements": [
+   {
+    "label": "A",
+    "text": "A catalog SHALL include all the mandatory properties listed in Table 11."
+   }
+  ]
+ },
+ {
+  "kind": "per",
+  "anchor": "per_record-collection_common-mark",
+  "title": "Permission 6",
+  "identifier": "/per/record-collection/common-mark",
+  "includedIn": "",
+  "statements": [
+   {
+    "label": "A",
+    "text": "For any description member in a catalog, CommonMark MAY be used for a rich text representation."
+   }
+  ]
+ },
+ {
+  "kind": "per",
+  "anchor": "per_record-collection_additional-properties",
+  "title": "Permission 7",
+  "identifier": "/per/record-collection/additional-properties",
+  "includedIn": "",
+  "statements": [
+   {
+    "label": "A",
+    "text": "A catalog MAY contain zero or more of the optional properties listed in Table 11."
+   },
+   {
+    "label": "B",
+    "text": "A catalog MAY include any number of additional properties not listed in Table 11. The meaning of these additional properties is not defined in this standard."
+   }
+  ]
+ },
+ {
+  "kind": "req",
+  "anchor": "req_record-collection_itemType",
+  "title": "Requirement 12",
+  "identifier": "/req/record-collection/itemType",
+  "includedIn": "Requirements class 2: http://www.opengis.net/spec/ogcapi-records-1/1.0/req/record-collection",
+  "statements": [
+   {
+    "label": "A",
+    "text": "If a catalog homogeneously references or contains records then, its itemType property SHALL be a string with the fixed value of record."
+   },
+   {
+    "label": "B",
+    "text": "If a catalog homogeneously references other catalogs then, its itemType property SHALL be a string with the fixed value of catalog."
+   },
+   {
+    "label": "C",
+    "text": "If a catalog references or contains records and references other catalogs then, its itemType property SHALL be an array of strings whose elements enumerate the types of resources referenced/contained by this catalog (i.e., record and catalog)."
+   }
+  ]
+ },
+ {
+  "kind": "rec",
+  "anchor": "rec_record-collection_title",
+  "title": "Recommendation 17",
+  "identifier": "/rec/record-core/catalog-title",
+  "includedIn": "",
+  "statements": [
+   {
+    "label": "A",
+    "text": "A catalog SHOULD include the title property."
+   }
+  ]
+ },
+ {
+  "kind": "rec",
+  "anchor": "rec_record-collection_description",
+  "title": "Recommendation 18",
+  "identifier": "/rec/record-core/catalog-description",
+  "includedIn": "",
+  "statements": [
+   {
+    "label": "A",
+    "text": "A catalog SHOULD include the description property."
+   }
+  ]
+ },
+ {
+  "kind": "rec",
+  "anchor": "rec_record-collection_keywords-themes",
+  "title": "Recommendation 19",
+  "identifier": "/rec/record-collection/keywords-themes",
+  "includedIn": "",
+  "statements": [
+   {
+    "label": "A",
+    "text": "Implementations SHOULD use the keywords property to provide free-form terms or tags associated with this catalog."
+   },
+   {
+    "label": "B",
+    "text": "Implementations SHOULD use the themes property to enumerate 1..n concepts, and their respective knowledge organization system/controlled vocabulary, associated with the catalog."
+   }
+  ]
+ },
+ {
+  "kind": "rec",
+  "anchor": "rec_record-collection_langs",
+  "title": "Recommendation 20",
+  "identifier": "/rec/record-collection/langs",
+  "includedIn": "",
+  "statements": [
+   {
+    "label": "A",
+    "text": "The language used to express text values in a catalog SHOULD be specified using the language property."
+   },
+   {
+    "label": "B",
+    "text": "The list of other languages in which the catalog may be retrieved SHOULD be specified using the languages property."
+   },
+   {
+    "label": "C",
+    "text": "If one or more language-specific links are included in the links section of a catalog (path: links) pointing to alternate language representations of this catalog, the language used as the hreflang value SHOULD be one of the languages listed as the value of the languages property of the catalog."
+   }
+  ]
+ },
+ {
+  "kind": "rec",
+  "anchor": "rec_record-collection_record-langs",
+  "title": "Recommendation 21",
+  "identifier": "/rec/record-collection/record-langs",
+  "includedIn": "",
+  "statements": [
+   {
+    "label": "A",
+    "text": "The languages in which the records of the catalog can be represented SHOULD be listed using the resourceLanguages property."
+   }
+  ]
+ },
+ {
+  "kind": "req",
+  "anchor": "req_record-collection_contact",
+  "title": "Requirement 13",
+  "identifier": "/req/record-collection/contact",
+  "includedIn": "Requirements class 2: http://www.opengis.net/spec/ogcapi-records-1/1.0/req/record-collection",
+  "statements": [
+   {
+    "label": "A",
+    "text": "See requirement /req/record-core/contact."
+   }
+  ]
+ },
+ {
+  "kind": "req",
+  "anchor": "req_record-collection_license",
+  "title": "Requirement 14",
+  "identifier": "/req/record-collection/license",
+  "includedIn": "Requirements class 2: http://www.opengis.net/spec/ogcapi-records-1/1.0/req/record-collection",
+  "statements": [
+   {
+    "label": "A",
+    "text": "See requirement /req/record-core/license. Replace all instances of the term resource with the term catalog."
+   }
+  ]
+ },
+ {
+  "kind": "per",
+  "anchor": "per_record-collection_records",
+  "title": "Permission 8",
+  "identifier": "/per/record-collection/records",
+  "includedIn": "",
+  "statements": [
+   {
+    "label": "A",
+    "text": "The records of a catalog MAY be: accessed individually via one or more links in the catalog’s links section, accessed via an API whose access endpoint is identified by a link in the catalog’s links section, accessed from an array encoded directly in-line in the catalog."
+   }
+  ]
+ },
+ {
+  "kind": "per",
+  "anchor": "per_record-collection_record-access-modes",
+  "title": "Permission 9",
+  "identifier": "/per/record-collection/record-access-modes",
+  "includedIn": "",
+  "statements": [
+   {
+    "label": "A",
+    "text": "A catalog MAY simultaneously include all three of the aforementioned access modes."
+   }
+  ]
+ },
+ {
+  "kind": "req",
+  "anchor": "req_record-collection_links-record",
+  "title": "Requirement 15",
+  "identifier": "/req/record-collection/links-record",
+  "includedIn": "Requirements class 2: http://www.opengis.net/spec/ogcapi-records-1/1.0/req/record-collection",
+  "statements": [
+   {
+    "label": "A",
+    "text": "A link (relation: item) SHALL be included in the links section of the catalog for each individually referenced record that is a member of this catalog."
+   }
+  ]
+ },
+ {
+  "kind": "req",
+  "anchor": "req_record-collection_links-records",
+  "title": "Requirement 16",
+  "identifier": "/req/record-collection/links-records",
+  "includedIn": "Requirements class 2: http://www.opengis.net/spec/ogcapi-records-1/1.0/req/record-collection",
+  "statements": [
+   {
+    "label": "A",
+    "text": "A link (relation: items) SHALL be included in the links section of the catalog pointing to an endpoint for accessing the records of this catalog via an API."
+   }
+  ]
+ },
+ {
+  "kind": "req",
+  "anchor": "req_record-collection_records",
+  "title": "Requirement 17",
+  "identifier": "/req/record-collection/records",
+  "includedIn": "Requirements class 2: http://www.opengis.net/spec/ogcapi-records-1/1.0/req/record-collection",
+  "statements": [
+   {
+    "label": "A",
+    "text": "Records encoded in-line in the catalog SHALL be encoded using an array property named records."
+   }
+  ]
+ },
+ {
+  "kind": "per",
+  "anchor": "per_record-collection_records-array-name",
+  "title": "Permission 10",
+  "identifier": "/per/record-collection/records-array-name",
+  "includedIn": "",
+  "statements": [
+   {
+    "label": "A",
+    "text": "The name of the in-line records array property in the catalog (default: records) MAY be changed to something else."
+   }
+  ]
+ },
+ {
+  "kind": "req",
+  "anchor": "req_record-collection_records-array-name",
+  "title": "Requirement 18",
+  "identifier": "/req/record-collection/records-array-name",
+  "includedIn": "Requirements class 2: http://www.opengis.net/spec/ogcapi-records-1/1.0/req/record-collection",
+  "statements": [
+   {
+    "label": "A",
+    "text": "If the name of the in-line records array property in the catalog is changed to something other than records then that name SHALL be indicated in the catalog using a property named recordsArrayName."
+   }
+  ]
+ },
+ {
+  "kind": "per",
+  "anchor": "per_record-collection_catalogs",
+  "title": "Permission 11",
+  "identifier": "/per/record-collection/catalogs",
+  "includedIn": "",
+  "statements": [
+   {
+    "label": "A",
+    "text": "A catalog MAY include zero or more references to other related catalogs."
+   }
+  ]
+ },
+ {
+  "kind": "req",
+  "anchor": "req_record-collection_links-catalog-related",
+  "title": "Requirement 19",
+  "identifier": "/req/record-collection/links-catalog-related",
+  "includedIn": "Requirements class 2: http://www.opengis.net/spec/ogcapi-records-1/1.0/req/record-collection",
+  "statements": [
+   {
+    "label": "A",
+    "text": "A catalog referencing another related catalog in an unorganized set of catalogs SHALL include a link (relation: related) pointing to the related catalog."
+   }
+  ]
+ },
+ {
+  "kind": "req",
+  "anchor": "req_record-collection_links-catalog-series",
+  "title": "Requirement 20",
+  "identifier": "/req/record-collection/links-catalog-series",
+  "includedIn": "Requirements class 2: http://www.opengis.net/spec/ogcapi-records-1/1.0/req/record-collection",
+  "statements": [
+   {
+    "label": "A",
+    "text": "A catalog referencing another catalog in a series of related catalogs SHALL include a link (relation: next) pointing to the next related catalog in the series."
+   }
+  ]
+ },
+ {
+  "kind": "rec",
+  "anchor": "rec_record-collection_links-catalog-series",
+  "title": "Recommendation 22",
+  "identifier": "/rec/record-collection/links-catalog-series",
+  "includedIn": "",
+  "statements": [
+   {
+    "label": "A",
+    "text": "A catalog referencing another catalog in a series of related catalogs SHOULD include a link (relation: prev or previous) pointing to the previous related catalog in the series."
+   },
+   {
+    "label": "B",
+    "text": "A catalog referencing another catalog in a series of related catalogs SHOULD include a link (relation: first) pointing to the first catalog in the series."
+   }
+  ]
+ },
+ {
+  "kind": "req",
+  "anchor": "req_record-collection_links-catalog-hierarchy",
+  "title": "Requirement 21",
+  "identifier": "/req/record-collection/links-catalog-hierarchy",
+  "includedIn": "Requirements class 2: http://www.opengis.net/spec/ogcapi-records-1/1.0/req/record-collection",
+  "statements": [
+   {
+    "label": "A",
+    "text": "A catalog referencing sub-ordinate catalogs SHALL include a link (relation: child) pointing to each immediate sub-ordinate catalog in the hierarchy."
+   }
+  ]
+ },
+ {
+  "kind": "rec",
+  "anchor": "rec_record-collection_links-catalog-hierarchy",
+  "title": "Recommendation 23",
+  "identifier": "/rec/record-collection/links-catalog-hierarchy",
+  "includedIn": "",
+  "statements": [
+   {
+    "label": "A",
+    "text": "A child catalog SHOULD include a link (relation: parent) pointing to its immediate parent catalog in the hierarchy."
+   },
+   {
+    "label": "B",
+    "text": "A child catalog SHOULD include a link (relation: root) pointing to the root catalog of the hierarchy."
+   }
+  ]
+ },
+ {
+  "kind": "req",
+  "anchor": "req_record-collection_links",
+  "title": "Requirement 22",
+  "identifier": "/req/record-collection/links",
+  "includedIn": "Requirements class 2: http://www.opengis.net/spec/ogcapi-records-1/1.0/req/record-collection",
+  "statements": [
+   {
+    "label": "A",
+    "text": "The catalog SHALL include a link (relation: self) that points to itself."
+   },
+   {
+    "label": "B",
+    "text": "The catalog SHALL include one link (relation: alternate) for each alternative representation of itself."
+   }
+  ]
+ },
+ {
+  "kind": "per",
+  "anchor": "per_record-collection_links",
+  "title": "Permission 12",
+  "identifier": "/per/record-collection/links",
+  "includedIn": "",
+  "statements": [
+   {
+    "label": "A",
+    "text": "The links in the links section of a catalog may be typed (i.e., include the type member) to allow for the possibility of alternate representations for each record and/or subordinate catalog."
+   }
+  ]
+ },
+ {
+  "kind": "req",
+  "anchor": "req_record-core-query-parameters_bbox",
+  "title": "Requirement 23",
+  "identifier": "/req/record-core-query-parameters/bbox",
+  "includedIn": "Requirements class 3: http://www.opengis.net/spec/ogcapi-records-1/1.0/req/record-core-query-parameters",
+  "statements": [
+   {
+    "label": "A",
+    "text": "A searchable endpoint SHALL support the Bounding Box Search (bbox) parameter as defined in the OGC API — Features — Part 1: Core Standard."
+   },
+   {
+    "label": "B",
+    "text": "All references to the term “features” in the OGC API — Features — Part 1: Core Standard SHALL be replaced by the term “records” or “local resources” as the context may indicate."
+   }
+  ]
+ },
+ {
+  "kind": "req",
+  "anchor": "req_record-core-query-parameters_datetime",
+  "title": "Requirement 24",
+  "identifier": "/req/record-core-query-parameters/datetime",
+  "includedIn": "Requirements class 3: http://www.opengis.net/spec/ogcapi-records-1/1.0/req/record-core-query-parameters",
+  "statements": [
+   {
+    "label": "A",
+    "text": "A searchable endpoint SHALL support a Temporal Searching (datetime) parameter as defined in the OGC API — Features — Part 1: Core Standard."
+   },
+   {
+    "label": "B",
+    "text": "All references to the term “features” in the OGC API — Features — Part 1: Core Standard SHALL be replaced by the term “records” or “local resources” as the context may indicate."
+   }
+  ]
+ },
+ {
+  "kind": "req",
+  "anchor": "req_record-core-query-parameters_limit",
+  "title": "Requirement 25",
+  "identifier": "/req/record-core-query-parameters/limit",
+  "includedIn": "Requirements class 3: http://www.opengis.net/spec/ogcapi-records-1/1.0/req/record-core-query-parameters",
+  "statements": [
+   {
+    "label": "A",
+    "text": "A searchable endpoint SHALL support a Paging (limit) parameter as defined in the OGC API — Features — Part 1: Core Standard."
+   },
+   {
+    "label": "B",
+    "text": "All references to the term “features” in the OGC API — Features — Part 1: Core Standard SHALL be replaced by the term “records” or “local resources” as the context may indicate."
+   }
+  ]
+ },
+ {
+  "kind": "req",
+  "anchor": "req_record-core-query-parameters_q-definition",
+  "title": "Requirement 26",
+  "identifier": "/req/record-core-query-parameters/q-definition",
+  "includedIn": "Requirements class 3: http://www.opengis.net/spec/ogcapi-records-1/1.0/req/record-core-query-parameters",
+  "statements": [
+   {
+    "label": "A",
+    "text": "A searchable endpoint SHALL support the Text Search (q) parameter for the operation."
+   },
+   {
+    "label": "B",
+    "text": "The q parameter SHALL have the following characteristics (using an OpenAPI Specification 3.0 fragment): [code block]"
+   },
+   {
+    "label": "C",
+    "text": "Search terms that may appear together (logical OR) in a record SHALL be separated by literal commas."
+   },
+   {
+    "label": "D",
+    "text": "Search terms that must appear together, and in the order specified, in a record SHALL be separated by one or more white space characters."
+   },
+   {
+    "label": "E",
+    "text": "Keyword searches using the q parameter SHALL be case insensitive."
+   },
+   {
+    "label": "F",
+    "text": "The specific set of text keys/fields/properties of a record to which the q operator is applied SHALL be left to the discretion of the implementation."
+   }
+  ]
+ },
+ {
+  "kind": "rec",
+  "anchor": "rec_record-core-query-parameters_param-q",
+  "title": "Recommendation 24",
+  "identifier": "/rec/record-core-query-parameters/param-q",
+  "includedIn": "",
+  "statements": [
+   {
+    "label": "A",
+    "text": "The q operator SHOULD, at least, be applied to the following core properties: title description keywords"
+   }
+  ]
+ },
+ {
+  "kind": "req",
+  "anchor": "req_record-core-query-parameters_q-response",
+  "title": "Requirement 27",
+  "identifier": "/req/record-core-query-parameters/q-response",
+  "includedIn": "Requirements class 3: http://www.opengis.net/spec/ogcapi-records-1/1.0/req/record-core-query-parameters",
+  "statements": [
+   {
+    "label": "A",
+    "text": "If a single search term is specified, then only records that contain that search term in one or more of the searched text fields SHALL be in the result set."
+   },
+   {
+    "label": "B",
+    "text": "For multiple search terms that are comma separated (logical OR), only records that contain one or more the specified search terms in one or more of the searched text fields SHALL be in the result set."
+   },
+   {
+    "label": "C",
+    "text": "For multiple search terms that are white space separated, only records that contain all the search terms specified, in the order specified and separated by any number of white spaces in one or more of the searched text fields SHALL be in the result set."
+   }
+  ]
+ },
+ {
+  "kind": "req",
+  "anchor": "req_record-core-query-parameters_type-definition",
+  "title": "Requirement 28",
+  "identifier": "/req/record-core-query-parameters/type-definition",
+  "includedIn": "Requirements class 3: http://www.opengis.net/spec/ogcapi-records-1/1.0/req/record-core-query-parameters",
+  "statements": [
+   {
+    "label": "A",
+    "text": "A searchable endpoint SHALL support the search by Type (type) parameter for the operation."
+   },
+   {
+    "label": "B",
+    "text": "The type parameter SHALL have the following characteristics (using an OpenAPI Specification 3.0 fragment):"
+   }
+  ]
+ },
+ {
+  "kind": "rec",
+  "anchor": "rec_record-core-query-parameters_param-type-definition",
+  "title": "Recommendation 25",
+  "identifier": "/rec/record-core-query-parameters/param-type-definition",
+  "includedIn": "",
+  "statements": [
+   {
+    "label": "A",
+    "text": "The definition of the type parameter SHOULD be extended to enumerate the list of known record or resource types."
+   }
+  ]
+ },
+ {
+  "kind": "req",
+  "anchor": "req_record-core-query-parameters_type-response",
+  "title": "Requirement 29",
+  "identifier": "/req/record-core-query-parameters/type-response",
+  "includedIn": "Requirements class 3: http://www.opengis.net/spec/ogcapi-records-1/1.0/req/record-core-query-parameters",
+  "statements": [
+   {
+    "label": "A",
+    "text": "Only records whose type, as indicated by the value of the type core queryable, is equal to one of the listed values specified using the type parameter SHALL be in the result set."
+   }
+  ]
+ },
+ {
+  "kind": "req",
+  "anchor": "req_record-core-query-parameters_ids-definition",
+  "title": "Requirement 30",
+  "identifier": "/req/record-core-query-parameters/ids-definition",
+  "includedIn": "Requirements class 3: http://www.opengis.net/spec/ogcapi-records-1/1.0/req/record-core-query-parameters",
+  "statements": [
+   {
+    "label": "A",
+    "text": "A Records API implementation SHALL support the query by Ids (ids) parameter for the operation."
+   },
+   {
+    "label": "B",
+    "text": "The following OpenAPI 3.0 schema fragment SHALL define the characteristics of the ids parameter: [code block]"
+   }
+  ]
+ },
+ {
+  "kind": "req",
+  "anchor": "req_record-core-query-parameters_ids-response",
+  "title": "Requirement 31",
+  "identifier": "/req/record-core-query-parameters/ids-response",
+  "includedIn": "Requirements class 3: http://www.opengis.net/spec/ogcapi-records-1/1.0/req/record-core-query-parameters",
+  "statements": [
+   {
+    "label": "A",
+    "text": "Only records whose identifier match one of the identifiers specified using ids parameter SHALL be in the results set."
+   }
+  ]
+ },
+ {
+  "kind": "req",
+  "anchor": "req_record-core-query-parameters_externalIds-definition",
+  "title": "Requirement 32",
+  "identifier": "/req/record-core-query-parameters/externalIds-definition",
+  "includedIn": "Requirements class 3: http://www.opengis.net/spec/ogcapi-records-1/1.0/req/record-core-query-parameters",
+  "statements": [
+   {
+    "label": "A",
+    "text": "A searchable endpoint SHALL support search by External Identifiers (externalIds) parameter for the operation."
+   },
+   {
+    "label": "B",
+    "text": "The externalIds parameter SHALL have the following characteristics (using an OpenAPI Specification 3.0 fragment): [code block]"
+   }
+  ]
+ },
+ {
+  "kind": "req",
+  "anchor": "req_record-core-query-parameters_externalIds-response",
+  "title": "Requirement 33",
+  "identifier": "/req/record-core-query-parameters/externalIds-response",
+  "includedIn": "Requirements class 3: http://www.opengis.net/spec/ogcapi-records-1/1.0/req/record-core-query-parameters",
+  "statements": [
+   {
+    "label": "A",
+    "text": "Only records that have an external identifier that matches one of the values listed using the externalIds parameter SHALL be in the result set."
+   },
+   {
+    "label": "B",
+    "text": "If the search value is qualified with a scheme then both the scheme and the value of the record’s external identifier SHALL match in order for the record to be in the result set."
+   },
+   {
+    "label": "C",
+    "text": "If the search value is not qualified with a scheme then only the value of the record’s external identifier SHALL match in order for the record to be in the result set."
+   },
+   {
+    "label": "D",
+    "text": "If the search value is only the scheme then the scheme component of the record’s external identified SHALL match in order for the record to be in the result set."
+   }
+  ]
+ },
+ {
+  "kind": "rec",
+  "anchor": "rec_record-core-query-parameters_additional-query-parameters",
+  "title": "Recommendation 26",
+  "identifier": "/rec/record-core-query-parameters/additional-query-parameters",
+  "includedIn": "",
+  "statements": [
+   {
+    "label": "A",
+    "text": "If any additional property (see additional record properties) is expected to be useful for applications using at a searchable catalog endpoint, a parameter with the name of that property SHOULD be supported."
+   },
+   {
+    "label": "B",
+    "text": "If the parameter has a simple value (e.g., a string or integer) then it SHOULD have the following characteristics (using an OpenAPI Specification 3.0 fragment): [code block]"
+   },
+   {
+    "label": "C",
+    "text": "If the parameter is an array of simple values then it SHOULD have the following characteristics (using an OpenAPI Specification 3.0 fragment): [code block]"
+   },
+   {
+    "label": "D",
+    "text": "The schema property SHOULD be the same as the definition of the property from which the parameter is derived (see additional record properties)."
+   }
+  ]
+ },
+ {
+  "kind": "req",
+  "anchor": "req_records-api_features-api",
+  "title": "Requirement 34",
+  "identifier": "/req/records-api/features-api",
+  "includedIn": "Requirements class 4: http://www.opengis.net/spec/ogcapi-records-1/1.0/req/records-api",
+  "statements": [
+   {
+    "label": "A",
+    "text": "Implementations of this requirements class SHALL implement the Core requirements class of OGC API — Features — Part 1: Core."
+   }
+  ]
+ },
+ {
+  "kind": "req",
+  "anchor": "req_records-api_resource-name-mapping",
+  "title": "Requirement 35",
+  "identifier": "/req/records-api/resource-name-mapping",
+  "includedIn": "Requirements class 4: http://www.opengis.net/spec/ogcapi-records-1/1.0/req/records-api",
+  "statements": [
+   {
+    "label": "A",
+    "text": "Each reference to features or feature in the narrative text of OGC API — Features — Part 1: Core Standard SHALL be replaced by the terms records or record when interpreting an OGC API — Features — Part 1: Core requirement for the Records API."
+   }
+  ]
+ },
+ {
+  "kind": "rec",
+  "anchor": "rec_records-api_html",
+  "title": "Recommendation 27",
+  "identifier": "/rec/records-api/html",
+  "includedIn": "",
+  "statements": [
+   {
+    "label": "A",
+    "text": "To support browsing the catalog and its records with a web browser and to enable search engines to crawl and index the catalog, implementations SHOULD consider supporting a HTML encoding."
+   }
+  ]
+ },
+ {
+  "kind": "rec",
+  "anchor": "rec_records-api_json",
+  "title": "Recommendation 28",
+  "identifier": "/rec/records-api/json",
+  "includedIn": "",
+  "statements": [
+   {
+    "label": "A",
+    "text": "If the records can be represented for the intended use in GeoJSON, implementations SHOULD consider supporting GeoJSON as an encoding for records and catalogs (i.e., record collections)."
+   },
+   {
+    "label": "B",
+    "text": "If a catalog (i.e., record collection) can be represented for the intended use in JSON, implementations SHOULD consider supporting JSON as an encoding for a catalog (i.e., record collection)."
+   }
+  ]
+ },
+ {
+  "kind": "req",
+  "anchor": "req_records-api_catalog-response",
+  "title": "Requirement 36",
+  "identifier": "/req/records-api/catalog-response",
+  "includedIn": "Requirements class 4: http://www.opengis.net/spec/ogcapi-records-1/1.0/req/records-api",
+  "statements": [
+   {
+    "label": "A",
+    "text": "For an operation that selects a collection object, the body of the response SHALL contain a description of the catalog based upon the following schema fragment which extends the collection.yaml schema defined in the OGC API — Features — Part 1: Core standard: [code block]"
+   },
+   {
+    "label": "B",
+    "text": "The collection SHALL homogeneously reference records."
+   },
+   {
+    "label": "C",
+    "text": "The value of the itemType property SHALL be a string with a fixed value of record."
+   }
+  ]
+ },
+ {
+  "kind": "req",
+  "anchor": "req_records-api_catalogs-response",
+  "title": "Requirement 37",
+  "identifier": "/req/records-api/catalogs-response",
+  "includedIn": "Requirements class 4: http://www.opengis.net/spec/ogcapi-records-1/1.0/req/records-api",
+  "statements": [
+   {
+    "label": "A",
+    "text": "For an operation that selects a list of collection objects, only collections where the itemType property (JSONPath: $.collections[*].itemType) is a string with the value record SHALL be considered to be catalogs."
+   },
+   {
+    "label": "B",
+    "text": "The schema of each catalog in the response SHALL be based upon the schema defined in the /req/records-api/catalog-response requirement."
+   }
+  ]
+ },
+ {
+  "kind": "req",
+  "anchor": "req_records-api_records-op",
+  "title": "Requirement 38",
+  "identifier": "/req/records-api/records-op",
+  "includedIn": "Requirements class 4: http://www.opengis.net/spec/ogcapi-records-1/1.0/req/records-api",
+  "statements": [
+   {
+    "label": "A",
+    "text": "For every catalog identified in the collections response (path: /collections), the server SHALL support the HTTP GET operation at the path /collections/{collectionId}/items."
+   },
+   {
+    "label": "B",
+    "text": "The parameter collectionId is each id property in the collections response (JSONPath: $.collections[*].id) where the itemsType property (JSONPath: $.collections[*].itemType) is a string with the value record."
+   }
+  ]
+ },
+ {
+  "kind": "req",
+  "anchor": "req_records-api_mandatory-params",
+  "title": "Requirement 39",
+  "identifier": "/req/records-api/mandatory-params",
+  "includedIn": "Requirements class 4: http://www.opengis.net/spec/ogcapi-records-1/1.0/req/records-api",
+  "statements": [
+   {
+    "label": "A",
+    "text": "An implementation of the Records API SHALL support the parameters listed in Table 12 at the /collections/{collectionId}/items endpoint."
+   },
+   {
+    "label": "B",
+    "text": "The parameter collectionId is each id property in the collections response (JSONPath: $.collections[*].id) where the value of the itemType (JSONPath $.collections[*].itemType) is record. id is a local identifier of the record."
+   }
+  ]
+ },
+ {
+  "kind": "per",
+  "anchor": "per_records-api_query-params",
+  "title": "Permission 13",
+  "identifier": "/per/records-api/query-params",
+  "includedIn": "",
+  "statements": [
+   {
+    "label": "A",
+    "text": "Any combination of query parameters from the Table of Query Parameters and any additional query parameters MAY be specified on the operation for the purpose of selecting a subset of catalog records (i.e., filtering)."
+   }
+  ]
+ },
+ {
+  "kind": "req",
+  "anchor": "req_records-api_query-params",
+  "title": "Requirement 40",
+  "identifier": "/req/records-api/query-params",
+  "includedIn": "Requirements class 4: http://www.opengis.net/spec/ogcapi-records-1/1.0/req/records-api",
+  "statements": [
+   {
+    "label": "A",
+    "text": "Only records satisfying all the predicates specified by the included query parameters and additional query parameters SHALL be in the result set."
+   },
+   {
+    "label": "B",
+    "text": "The implied logical operation between query parameters/additional query parameters SHALL be “AND”."
+   }
+  ]
+ },
+ {
+  "kind": "req",
+  "anchor": "req_records-api_record-op",
+  "title": "Requirement 41",
+  "identifier": "/req/records-api/record-op",
+  "includedIn": "Requirements class 4: http://www.opengis.net/spec/ogcapi-records-1/1.0/req/records-api",
+  "statements": [
+   {
+    "label": "A",
+    "text": "For every record in a catalog the server SHALL support the HTTP GET operation at the /collection/{collectionId}/items/{recordId} path."
+   },
+   {
+    "label": "B",
+    "text": "The parameter collectionId is each id property in the collections response (JSONPath: $.collections[*].id) where the value of the itemType (JSONPath $.collections[*].itemType) is record. id is a local identifier of the record."
+   }
+  ]
+ },
+ {
+  "kind": "req",
+  "anchor": "req_records-api_record-response",
+  "title": "Requirement 42",
+  "identifier": "/req/records-api/record-response",
+  "includedIn": "Requirements class 4: http://www.opengis.net/spec/ogcapi-records-1/1.0/req/records-api",
+  "statements": [
+   {
+    "label": "A",
+    "text": "The body of the response SHALL contain a record based on the following schema: [code block]"
+   },
+   {
+    "label": "B",
+    "text": "The links section of the record SHALL contain the following links: a link to this response document (relation: self), a typed link to the response document in every other media type supported by the service (relation: alternate), and a link to the record collection that contains this record (relation: collection)."
+   },
+   {
+    "label": "C",
+    "text": "All links SHALL include the rel parameter."
+   }
+  ]
+ },
+ {
+  "kind": "req",
+  "anchor": "req_sorting_sortby-param",
+  "title": "Requirement 43",
+  "identifier": "/req/sorting/sortby-param",
+  "includedIn": "Requirements class 5: http://www.opengis.net/spec/ogcapi-records-1/1.0/req/sorting",
+  "statements": [
+   {
+    "label": "A",
+    "text": "At the searchable catalog endpoint, the operation SHALL support a parameter sortby with the following characteristics (using an OpenAPI Specification 3.0 fragment): [code block]"
+   },
+   {
+    "label": "B",
+    "text": "The default sort order SHALL be ascending (i.e., +)."
+   }
+  ]
+ },
+ {
+  "kind": "req",
+  "anchor": "req_sorting_sortby-response",
+  "title": "Requirement 44",
+  "identifier": "/req/sorting/sortby-response",
+  "includedIn": "Requirements class 5: http://www.opengis.net/spec/ogcapi-records-1/1.0/req/sorting",
+  "statements": [
+   {
+    "label": "A",
+    "text": "If the sortby parameter is specified, then the records in a response SHALL be ordered by the keys and sort directions (i.e., ascending or descending) specified."
+   },
+   {
+    "label": "B",
+    "text": "The specific set of keys that may be used for sorting SHALL be specified by the /collections/{collectionId}/sortables resource."
+   }
+  ]
+ },
+ {
+  "kind": "req",
+  "anchor": "req_sorting_get-sortables-op",
+  "title": "Requirement 45",
+  "identifier": "/req/sorting/get-sortables-op",
+  "includedIn": "Requirements class 5: http://www.opengis.net/spec/ogcapi-records-1/1.0/req/sorting",
+  "statements": [
+   {
+    "label": "A",
+    "text": "For every catalog, the server SHALL support the HTTP GET operation at the sortables endpoint and the media type application/schema+json."
+   },
+   {
+    "label": "B",
+    "text": "The sortables resource SHALL be referenced from the catalog with a link with the link relation type http://www.opengis.net/def/rel/ogc/1.0/sortables."
+   }
+  ]
+ },
+ {
+  "kind": "req",
+  "anchor": "req_sorting_get-sortables-success",
+  "title": "Requirement 46",
+  "identifier": "/req/sorting/get-sortables-success",
+  "includedIn": "Requirements class 5: http://www.opengis.net/spec/ogcapi-records-1/1.0/req/sorting",
+  "statements": [
+   {
+    "label": "A",
+    "text": "A successful execution of the operation SHALL be reported as a response with a HTTP status code 200."
+   },
+   {
+    "label": "B",
+    "text": "For responses that use application/schema+json as the Content-Type of the response, the response SHALL have the following characteristics: The property $schema is http://json-schema.org/draft-07/schema# or https://json-schema.org/draft/2019-09/schema. The property $id is the URI of the resource without query parameters. The type is object and each property is a sortable. The property $schema is https://json-schema.org/draft/2019-09/schema or https://json-schema.org/draft/2020-12/schema. The property $id is the URI of the resource without query parameters. The type is object and each property is a queryable."
+   },
+   {
+    "label": "C",
+    "text": "Each property SHALL include a type member, except for spatial properties."
+   },
+   {
+    "label": "D",
+    "text": "Each spatial property SHALL not include a type or $ref member."
+   },
+   {
+    "label": "E",
+    "text": "Each spatial property SHALL include a format member with a string value “geometry”, followed by a hyphen, followed by the name of the geometry type in lower case with “any” as the wildcard for any geometry type. In other words, the values for the Simple Feature geometry types are: geometry-any, geometry-point, geometry-multipoint, geometry-linestring, geometry-multilinestring, geometry-polygon, geometry-multipolygon, and geometry-geometrycollection."
+   },
+   {
+    "label": "F",
+    "text": "If included, the additionalProperties member SHALL have a value of false."
+   }
+  ]
+ },
+ {
+  "kind": "per",
+  "anchor": "per_sorting_sortables-synthetic",
+  "title": "Permission 14",
+  "identifier": "/per/sorting/synthetic",
+  "includedIn": "",
+  "statements": [
+   {
+    "label": "A",
+    "text": "The response MAY include properties that do not actually exist in the information model of the record but are somehow derived or synthesized by the system."
+   }
+  ]
+ },
+ {
+  "kind": "rec",
+  "anchor": "rec_sorting_sortables-schema",
+  "title": "Recommendation 29",
+  "identifier": "/rec/sorting/sortables-schema",
+  "includedIn": "",
+  "statements": [
+   {
+    "label": "A",
+    "text": "Each property SHOULD have a human readable title (title) and where necessary a description (description)."
+   },
+   {
+    "label": "B",
+    "text": "Each property SHOULD have a single type (type)."
+   }
+  ]
+ },
+ {
+  "kind": "req",
+  "anchor": "req_sorting_defaultSortOrder-definition",
+  "title": "Requirement 47",
+  "identifier": "/req/sorting/defaultSortOrder-definition",
+  "includedIn": "Requirements class 5: http://www.opengis.net/spec/ogcapi-records-1/1.0/req/sorting",
+  "statements": [
+   {
+    "label": "A",
+    "text": "The information model of a catalog SHALL include the defaultSortOrder member with the following characteristics (using an OpenAPI Specification 3.0 fragment): [code block]"
+   },
+   {
+    "label": "B",
+    "text": "Each object in the array SHALL include the properties field containing the name of the sortable and direction indicating the direction of sorting"
+   },
+   {
+    "label": "C",
+    "text": "If the value of the direction property is asc this SHALL indicate that the sort order is ascending."
+   },
+   {
+    "label": "D",
+    "text": "If the value of the direction property is desc this SHALL indicate that the sort order is descending."
+   },
+   {
+    "label": "E",
+    "text": "If the defaultSortOrder member is not present in the response, then no sorting information SHALL be assumed."
+   }
+  ]
+ },
+ {
+  "kind": "req",
+  "anchor": "req_record-filter_filter-param",
+  "title": "Requirement 48",
+  "identifier": "/req/features-filter/filter-param",
+  "includedIn": "Requirements class 6: http://www.opengis.net/spec/ogcapi-records-1/1.0/req/filtering",
+  "statements": [
+   {
+    "label": "A",
+    "text": "The HTTP GET operation SHALL support the filter parameter as defined in Parameter filter."
+   },
+   {
+    "label": "B",
+    "text": "For searchable catalogs, the path for which this parameter is supported SHALL be /collections/{collectionId}/items."
+   },
+   {
+    "label": "C",
+    "text": "For local resources catalogs, the path for which this parameter is supported SHALL be whichever path is being extended for catalog-like search capabilities (e.g., /collections)."
+   }
+  ]
+ },
+ {
+  "kind": "req",
+  "anchor": "req_record-filter_filter-lang-param",
+  "title": "Requirement 49",
+  "identifier": "/req/record-filter/filter-lang-param",
+  "includedIn": "Requirements class 6: http://www.opengis.net/spec/ogcapi-records-1/1.0/req/filtering",
+  "statements": [
+   {
+    "label": "A",
+    "text": "The HTTP GET operation SHALL support the filter-lang parameter as defined in Parameter filter-lang."
+   },
+   {
+    "label": "B",
+    "text": "For searchable catalogs, the path for which this parameter is supported SHALL be /collections/{collectionId}/items."
+   },
+   {
+    "label": "C",
+    "text": "For local resources catalogs, the path for which this parameter is supported SHALL be whichever path is being extended for catalog-like search capabilities (e.g., /collections)."
+   }
+  ]
+ },
+ {
+  "kind": "rec",
+  "anchor": "rec_record-filtering_cql2-text-encoding",
+  "title": "Recommendation 30",
+  "identifier": "/rec/record-filtering/cql2-text-encoding",
+  "includedIn": "",
+  "statements": [
+   {
+    "label": "A",
+    "text": "If a filter expression can be represented for its intended use as text, servers SHOULD consider supporting the CQL text encoding."
+   }
+  ]
+ },
+ {
+  "kind": "rec",
+  "anchor": "rec_record-filtering_cql2-JSON-encoding",
+  "title": "Recommendation 31",
+  "identifier": "/rec/record-filtering/cql2-JSON-encoding",
+  "includedIn": "",
+  "statements": [
+   {
+    "label": "A",
+    "text": "If a filter expression can be represented for its intended use as JSON, servers SHOULD consider supporting the CQL JSON encoding."
+   }
+  ]
+ },
+ {
+  "kind": "req",
+  "anchor": "req_record-filter_filter-crs-param",
+  "title": "Requirement 50",
+  "identifier": "/req/record-filter/filter-crs-param",
+  "includedIn": "Requirements class 6: http://www.opengis.net/spec/ogcapi-records-1/1.0/req/filtering",
+  "statements": [
+   {
+    "label": "A",
+    "text": "The HTTP GET operation SHALL support the filter-crs parameter as defined in Parameter filter-crs."
+   },
+   {
+    "label": "B",
+    "text": "For searchable catalogs, the path for which this parameter is supported SHALL be /collections/{collectionId}/items."
+   },
+   {
+    "label": "C",
+    "text": "For local resources catalogs, the path for which this parameter is supported SHALL be whichever path is being extended for catalog-like search capabilities (e.g., /collections)."
+   }
+  ]
+ },
+ {
+  "kind": "req",
+  "anchor": "req_record-filter_response",
+  "title": "Requirement 51",
+  "identifier": "/req/record-filter/response",
+  "includedIn": "Requirements class 6: http://www.opengis.net/spec/ogcapi-records-1/1.0/req/filtering",
+  "statements": [
+   {
+    "label": "A",
+    "text": "A filter expression SHALL be evaluated for each record of a collection."
+   },
+   {
+    "label": "B",
+    "text": "All other filtering parameters specified (i.e., zero or more of bbox, datetime, q, type, externalIds and any additional query parameters) SHALL be evaluated for each record of a collection."
+   },
+   {
+    "label": "C",
+    "text": "If the filter expression AND all other specified filtering parameters (i.e., zero or more of bbox, datetime, q, type, externalIds and any additional query parameters) evaluate to TRUE then the record SHALL be included in the result set."
+   },
+   {
+    "label": "D",
+    "text": "If the filter expression OR any other specified filtering parameter (i.e., zero or more of bbox, datetime, q, type, externalIds and any additional query parameters) evaluates to FALSE then the record SHALL be excluded from the result set."
+   }
+  ]
+ },
+ {
+  "kind": "req",
+  "anchor": "req_autodiscovery_links",
+  "title": "Requirement 52",
+  "identifier": "/req/autodiscovery/links",
+  "includedIn": "Requirements class 7: http://www.opengis.net/spec/ogcapi-records-1/1.0/req/autodiscovery",
+  "statements": [
+   {
+    "label": "A",
+    "text": "A web page SHALL include one or more links (relation: http://www.opengis.net/def/rel/ogc/1.0/ogc-catalog) that point to a crawlable catalog, searchable catalogs or local resource catalog associated with the page."
+   },
+   {
+    "label": "B",
+    "text": "The value of the href member SHALL point to the access endpoint of the corresponding catalog."
+   }
+  ]
+ },
+ {
+  "kind": "req",
+  "anchor": "req_json_conformance",
+  "title": "Requirement 53",
+  "identifier": "/req/json/conformance",
+  "includedIn": "Requirements class 8: http://www.opengis.net/spec/ogcapi-records-1/1.0/req/json",
+  "statements": [
+   {
+    "label": "A",
+    "text": "The conformsTo array SHALL contain the value http://www.opengis.net/spec/ogcapi-records-1/1.0/conf/json."
+   }
+  ]
+ },
+ {
+  "kind": "req",
+  "anchor": "req_json-record-response",
+  "title": "Requirement 54",
+  "identifier": "/req/json/record-response",
+  "includedIn": "Requirements class 8: http://www.opengis.net/spec/ogcapi-records-1/1.0/req/json",
+  "statements": [
+   {
+    "label": "A",
+    "text": "200-responses of the server SHALL support the following media type: application/geo+json for resources that include record content."
+   },
+   {
+    "label": "B",
+    "text": "The geometry member SHALL be present and SHALL store a geometry, for the purpose of discovery, of the resource being described by the record. This can be the actual geometry of the resource or some other representation of the space that the resource occupies."
+   },
+   {
+    "label": "C",
+    "text": "The extent member SHALL include the bounding extent of the resource being described by the record. If the server chooses to use the bounding box of the resource as the geometry of the resource, then the geometry and extent values may be the same."
+   }
+  ]
+ },
+ {
+  "kind": "req",
+  "anchor": "req_json_record-content",
+  "title": "Requirement 55",
+  "identifier": "/req/json/record-content",
+  "includedIn": "Requirements class 8: http://www.opengis.net/spec/ogcapi-records-1/1.0/req/json",
+  "statements": [
+   {
+    "label": "A",
+    "text": "Every 200-response with the media type application/geo+json SHALL be a GeoJSON FeatureCollection Object for records, and a GeoJSON Feature Object for a single record."
+   },
+   {
+    "label": "B",
+    "text": "The schema of records in all responses with the media type application/geo+json SHALL validate against the OpenAPI 3.0 schema document recordGeoJSON.yaml."
+   },
+   {
+    "label": "C",
+    "text": "The links specified in the requirements /req/core/rc-links and /req/core/record-links SHALL be added in an extension property (foreign member) with the name links."
+   },
+   {
+    "label": "D",
+    "text": "The response SHALL include, in the links section, a profile link (href: http://www.opengis.net/def/profile/OGC/0/ogc-catalog, relation: profile)."
+   }
+  ]
+ },
+ {
+  "kind": "req",
+  "anchor": "req_json_record-content-profile",
+  "title": "Requirement 56",
+  "identifier": "/req/json/record-content-profile",
+  "includedIn": "",
+  "statements": [
+   {
+    "label": "A",
+    "text": "Every 200-response with the media type application/geo+json SHALL be a GeoJSON FeatureCollection Object for records, and a GeoJSON Feature Object for a single record."
+   },
+   {
+    "label": "B",
+    "text": "The schema of records in all responses SHALL validate against the OpenAPI 3.0 schema document recordGeoJSON.yaml."
+   },
+   {
+    "label": "C",
+    "text": "The links specified in the requirements /req/core/rc-links and /req/core/record-links SHALL be added in an extension property (foreign member) with the name links."
+   },
+   {
+    "label": "D",
+    "text": "The response SHALL include, in the links section, a profile link (href: http://www.opengis.net/def/profile/OGC/0/ogc-catalog, relation: profile)."
+   }
+  ]
+ },
+ {
+  "kind": "rec",
+  "anchor": "rec_json_header-profile-link",
+  "title": "Recommendation 32",
+  "identifier": "/rec/json/header-profile-link",
+  "includedIn": "",
+  "statements": [
+   {
+    "label": "A",
+    "text": "A server SHOULD include a profile link (href: http://www.opengis.net/def/profile/OGC/0/ogc-catalog, relation: profile) in the response HTTP headers (see RFC 6906, The ‘profile’ Link Relation Type)."
+   }
+  ]
+ },
+ {
+  "kind": "per",
+  "anchor": "per_json_time",
+  "title": "Permission 15",
+  "identifier": "/per/json/time",
+  "includedIn": "",
+  "statements": [
+   {
+    "label": "A",
+    "text": "In the GeoJSON encoding of a record, the time member is a top-level field. Since some popular GeoJSON tools only manipulate record properties encoded in the properties section of a GeoJSON record, implementations MAY duplicate the time member from the top level into the properties section to take advantage of these available tools."
+   }
+  ]
+ },
+ {
+  "kind": "req",
+  "anchor": "req_json_collection-response",
+  "title": "Requirement 57",
+  "identifier": "/req/json/collection-response",
+  "includedIn": "Requirements class 8: http://www.opengis.net/spec/ogcapi-records-1/1.0/req/json",
+  "statements": [
+   {
+    "label": "A",
+    "text": "200-responses of the server SHALL support the following media type: application/ogc-catalog+json for catalog or record collection resources."
+   }
+  ]
+ },
+ {
+  "kind": "req",
+  "anchor": "req_json_catalog-content",
+  "title": "Requirement 58",
+  "identifier": "/req/json/catalog-content",
+  "includedIn": "Requirements class 8: http://www.opengis.net/spec/ogcapi-records-1/1.0/req/json",
+  "statements": [
+   {
+    "label": "A",
+    "text": "The schema of all responses with the media type application/ogc-catalog+json SHALL validate against the OpenAPI 3.0 schema document catalog.yaml."
+   }
+  ]
+ },
+ {
+  "kind": "req",
+  "anchor": "req_json_catalog-content-profle",
+  "title": "Requirement 59",
+  "identifier": "/req/json/catalog-content-profile",
+  "includedIn": "",
+  "statements": [
+   {
+    "label": "A",
+    "text": "The schema of all responses with the media type application/json SHALL validate against the OpenAPI 3.0 schema document catalog.yaml."
+   },
+   {
+    "label": "B",
+    "text": "The response SHALL include, in the links section, a profile link (href: http://www.opengis.net/def/profile/OGC/0/ogc-catalog, relation: profile)."
+   }
+  ]
+ },
+ {
+  "kind": "req",
+  "anchor": "req_html_conformance",
+  "title": "Requirement 60",
+  "identifier": "/req/html/conformance",
+  "includedIn": "Requirements class 9: http://www.opengis.net/spec/ogcapi-records-1/1.0/req/html",
+  "statements": [
+   {
+    "label": "A",
+    "text": "The conformsTo array SHALL contain the value http://www.opengis.net/spec/ogcapi-records-1/1.0/conf/html."
+   }
+  ]
+ },
+ {
+  "kind": "req",
+  "anchor": "req_html_definition",
+  "title": "Requirement 61",
+  "identifier": "/req/html/definition",
+  "includedIn": "Requirements class 9: http://www.opengis.net/spec/ogcapi-records-1/1.0/req/html",
+  "statements": [
+   {
+    "label": "A",
+    "text": "Every 200 response of an operation of the server SHALL support the media type text/html."
+   }
+  ]
+ },
+ {
+  "kind": "req",
+  "anchor": "req_html_content",
+  "title": "Requirement 62",
+  "identifier": "/req/html/content",
+  "includedIn": "Requirements class 9: http://www.opengis.net/spec/ogcapi-records-1/1.0/req/html",
+  "statements": [
+   {
+    "label": "A",
+    "text": "Every 200 response of the server with the media type text/html SHALL be a HTML 5 document that includes the following information in the HTML body: All information identified in the schemas of the Response Object in the HTML &#x3c;body&#x3e;, and All links in HTML &#x3c;a&#x3e; elements in the HTML &#x3c;body&#x3e;."
+   }
+  ]
+ },
+ {
+  "kind": "rec",
+  "anchor": "rec_html_schema-org",
+  "title": "Recommendation 33",
+  "identifier": "/rec/html/schema-org",
+  "includedIn": "",
+  "statements": [
+   {
+    "label": "A",
+    "text": "A 200 response with the media type text/html, SHOULD include Schema.org annotations."
+   }
+  ]
+ },
+ {
+  "kind": "req",
+  "anchor": "req_oas30",
+  "title": "Requirement 63",
+  "identifier": "/req/oas30/oas-common",
+  "includedIn": "Requirements class 10: http://www.opengis.net/spec/ogcapi-records-1/1.0/req/oas30",
+  "statements": [
+   {
+    "label": "A",
+    "text": "The API implementation SHALL demonstrate conformance to the OpenAPI 3.0 requirements class of the OGC API — Feature — Part 1: Core Standard."
+   }
+  ]
+ },
+ {
+  "kind": "req",
+  "anchor": "req_oas30_conformance",
+  "title": "Requirement 64",
+  "identifier": "/req/oas30/conformance",
+  "includedIn": "Requirements class 10: http://www.opengis.net/spec/ogcapi-records-1/1.0/req/oas30",
+  "statements": [
+   {
+    "label": "A",
+    "text": "The conformsTo array found in the conformance path (path: /conformance) SHALL contain the value http://www.opengis.net/spec/ogcapi-records-1/1.0/conf/oas30."
+   }
+  ]
+ },
+ {
+  "kind": "req",
+  "anchor": "req_crawlable-catalog_record",
+  "title": "Requirement 65",
+  "identifier": "/req/crawlable-catalog/record",
+  "includedIn": "Requirements class 11: http://www.opengis.net/spec/ogcapi-records-1/1.0/req/crawlable-catalog",
+  "statements": [
+   {
+    "label": "A",
+    "text": "A record SHALL be created for each resource to be made discoverable."
+   }
+  ]
+ },
+ {
+  "kind": "req",
+  "anchor": "req_crawlable-catalog_record-location",
+  "title": "Requirement 66",
+  "identifier": "/req/crawlable-catalog/record-location",
+  "includedIn": "Requirements class 11: http://www.opengis.net/spec/ogcapi-records-1/1.0/req/crawlable-catalog",
+  "statements": [
+   {
+    "label": "A",
+    "text": "The record file SHALL be placed in a web-accessible location."
+   }
+  ]
+ },
+ {
+  "kind": "rec",
+  "anchor": "rec_crawlable-catalog_record-file-name",
+  "title": "Recommendation 34",
+  "identifier": "/rec/crawlable-catalog/record-file-name",
+  "includedIn": "",
+  "statements": [
+   {
+    "label": "A",
+    "text": "The name of the record file SHOULD be {id}.json where {id} is the identifier of the record."
+   }
+  ]
+ },
+ {
+  "kind": "rec",
+  "anchor": "rec_crawlable-catalog_record-file-location",
+  "title": "Recommendation 35",
+  "identifier": "/rec/crawlable-catalog/record-file-location",
+  "includedIn": "",
+  "statements": [
+   {
+    "label": "A",
+    "text": "The record file SHOULD be located close to the resource(s) that the record describes."
+   }
+  ]
+ },
+ {
+  "kind": "req",
+  "anchor": "req_crawlable-catalog_catalog",
+  "title": "Requirement 67",
+  "identifier": "/req/crawlable-catalog/catalog",
+  "includedIn": "Requirements class 11: http://www.opengis.net/spec/ogcapi-records-1/1.0/req/crawlable-catalog",
+  "statements": [
+   {
+    "label": "A",
+    "text": "A collection of related records, called a catalog, SHALL be described by a Record Collection object."
+   }
+  ]
+ },
+ {
+  "kind": "req",
+  "anchor": "req_crawlable-catalog_location",
+  "title": "Requirement 68",
+  "identifier": "/req/crawlable-catalog/location",
+  "includedIn": "Requirements class 11: http://www.opengis.net/spec/ogcapi-records-1/1.0/req/crawlable-catalog",
+  "statements": [
+   {
+    "label": "A",
+    "text": "The catalog SHALL be placed in a web-accessible location."
+   }
+  ]
+ },
+ {
+  "kind": "req",
+  "anchor": "req_crawlable-catalog_conformance",
+  "title": "Requirement 69",
+  "identifier": "/req/crawlable-catalog/conformance",
+  "includedIn": "Requirements class 11: http://www.opengis.net/spec/ogcapi-records-1/1.0/req/crawlable-catalog",
+  "statements": [
+   {
+    "label": "A",
+    "text": "The conformsTo array found in the catalog SHALL contain the value http://www.opengis.net/spec/ogcapi-records-1/1.0/conf/crawlable-catalog."
+   }
+  ]
+ },
+ {
+  "kind": "req",
+  "anchor": "req_searchable-catalog",
+  "title": "Requirement 70",
+  "identifier": "/req/searchable-catalog/common",
+  "includedIn": "Requirements class 12: http://www.opengis.net/spec/ogcapi-records-1/1.0/req/searchable-catalog",
+  "statements": [
+   {
+    "label": "A",
+    "text": "See http://www.opengis.net/spec/ogcapi-records-1/1.0/req/records-api"
+   },
+   {
+    "label": "B",
+    "text": "See http://www.opengis.net/spec/ogcapi-records-1/1.0/req/record-core"
+   },
+   {
+    "label": "C",
+    "text": "See http://www.opengis.net/spec/ogcapi-records-1/1.0/req/record-collection"
+   },
+   {
+    "label": "D",
+    "text": "See http://www.opengis.net/spec/ogcapi-records-1/1.0/req/record-core-query-parameters"
+   }
+  ]
+ },
+ {
+  "kind": "per",
+  "anchor": "per_searchable-catalog_additional-conformance",
+  "title": "Permission 16",
+  "identifier": "/per/searchable-catalog/additional-conformance",
+  "includedIn": "",
+  "statements": [
+   {
+    "label": "A",
+    "text": "See http://www.opengis.net/spec/ogcapi-records-1/1.0/req/oas30"
+   },
+   {
+    "label": "B",
+    "text": "See http://www.opengis.net/spec/ogcapi-records-1/1.0/req/json"
+   },
+   {
+    "label": "C",
+    "text": "See http://www.opengis.net/spec/ogcapi-records-1/1.0/req/html"
+   },
+   {
+    "label": "D",
+    "text": "See http://www.opengis.net/spec/ogcapi-records-1/1.0/req/autodiscover"
+   }
+  ]
+ },
+ {
+  "kind": "req",
+  "anchor": "req_searchable-catalog_conformance",
+  "title": "Requirement 71",
+  "identifier": "/req/searchable-catalog/conformance",
+  "includedIn": "Requirements class 12: http://www.opengis.net/spec/ogcapi-records-1/1.0/req/searchable-catalog",
+  "statements": [
+   {
+    "label": "A",
+    "text": "A server’s conformance declaration SHALL be retrieved from the /conformance endpoint as defined in the Declaration of conformance classes clause of the OGC API — Features — Part 1: Core Standard."
+   },
+   {
+    "label": "B",
+    "text": "An implementation of a searchable catalog SHALL declare the following conformance classes in the conformance declaration: http://www.opengis.net/spec/ogcapi-features-1/1.0/conf/core http://www.opengis.net/spec/ogcapi-records-1/1.0/conf/searchable-catalog"
+   },
+   {
+    "label": "C",
+    "text": "A server that supports JSON responses SHALL declare the following conformance classes in the conformance declaration: http://www.opengis.net/spec/ogcapi-records-1/1.0/conf/json"
+   },
+   {
+    "label": "D",
+    "text": "A server that supports HTML responses SHALL declare the following conformance classes in the conformance declaration: http://www.opengis.net/spec/ogcapi-records-1/1.0/conf/html"
+   },
+   {
+    "label": "E",
+    "text": "A server that supports a server description document using OpenAPI 3.0 SHALL declare the following conformance classes in the conformance declaration: http://www.opengis.net/spec/ogcapi-records-1/1.0/conf/oas30"
+   },
+   {
+    "label": "F",
+    "text": "A server that supports autodiscovery SHALL declare the following conformance classes in the conformance declaration: http://www.opengis.net/spec/ogcapi-records-1/1.0/conf/autodiscovery"
+   }
+  ]
+ },
+ {
+  "kind": "req",
+  "anchor": "req_searchable-catalog_mandatory-catalog-properties",
+  "title": "Requirement 72",
+  "identifier": "/req/searchable-catalog/mandatory-catalog-properties",
+  "includedIn": "Requirements class 12: http://www.opengis.net/spec/ogcapi-records-1/1.0/req/searchable-catalog",
+  "statements": [
+   {
+    "label": "A",
+    "text": "The information model describing a searchable catalog SHALL contain all the mandatory properties listed in Table 11."
+   }
+  ]
+ },
+ {
+  "kind": "per",
+  "anchor": "per_searchable-catalog_additional-catalog-properties",
+  "title": "Permission 17",
+  "identifier": "/per/searchable-catalog/additional-catalog-properties",
+  "includedIn": "",
+  "statements": [
+   {
+    "label": "A",
+    "text": "A catalog object MAY include zero or more of the optional properties listed in Table 11."
+   },
+   {
+    "label": "B",
+    "text": "A catalog object MAY include any number of additional properties not listed in Table 11. The meaning of these additional properties is not specified in this document."
+   }
+  ]
+ },
+ {
+  "kind": "req",
+  "anchor": "req_searchable-catalog_mandatory-record-properties",
+  "title": "Requirement 73",
+  "identifier": "/req/searchable-catalog/mandatory-record-properties",
+  "includedIn": "Requirements class 12: http://www.opengis.net/spec/ogcapi-records-1/1.0/req/searchable-catalog",
+  "statements": [
+   {
+    "label": "A",
+    "text": "Each record accessibles via a searchable catalog SHALL include all the mandatory properties listed in Table 8 and Table 9."
+   }
+  ]
+ },
+ {
+  "kind": "per",
+  "anchor": "per_searchable-catalog_additional-record-properties",
+  "title": "Permission 18",
+  "identifier": "/per/searchable-catalog/additional-record-properties",
+  "includedIn": "",
+  "statements": [
+   {
+    "label": "A",
+    "text": "Each record accessible via a searchable catalog MAY include zero or more of the optional properties listed in Table 8 and Table 9."
+   },
+   {
+    "label": "B",
+    "text": "Each record accessible via a searchable catalog MAY include any number of additional properties not listed in Table 8 and Table 9. The meaning of these additional properties is not specified in this document."
+   }
+  ]
+ },
+ {
+  "kind": "req",
+  "anchor": "req_searchable-catalog_filtering",
+  "title": "Requirement 74",
+  "identifier": "/req/searchable-catalog/filtering",
+  "includedIn": "Requirements class 13: http://www.opengis.net/spec/ogcapi-records-1/1.0/req/searchable-catalog/filtering",
+  "statements": [
+   {
+    "label": "A",
+    "text": "See http://www.opengis.net/spec/ogcapi-records-1/1.0/req/filtering"
+   }
+  ]
+ },
+ {
+  "kind": "req",
+  "anchor": "req_searchable-catalog_filtering-conformance",
+  "title": "Requirement 75",
+  "identifier": "/req/searchable-catalog/filtering-conformance",
+  "includedIn": "Requirements class 13: http://www.opengis.net/spec/ogcapi-records-1/1.0/req/searchable-catalog/filtering",
+  "statements": [
+   {
+    "label": "A",
+    "text": "A server’s conformance declaration SHALL be retrieved from the /conformance endpoint as defined in the Declaration of conformance classes clause of the OGC API — Features — Part 1: Core Standard."
+   },
+   {
+    "label": "B",
+    "text": "An implementation of this requirements class SHALL declare the following conformance classes in the conformance declaration: http://www.opengis.net/spec/ogcapi-records-1/1.0/conf/searchable-catalog-filtering"
+   }
+  ]
+ },
+ {
+  "kind": "req",
+  "anchor": "req_searchable-catalog_mandatory-queryables",
+  "title": "Requirement 76",
+  "identifier": "/req/searchable-catalog/mandatory-queryables",
+  "includedIn": "Requirements class 13: http://www.opengis.net/spec/ogcapi-records-1/1.0/req/searchable-catalog/filtering",
+  "statements": [
+   {
+    "label": "A",
+    "text": "The list of queryables SHALL include all the mandatory properties listed in Table 8 and Table 9."
+   }
+  ]
+ },
+ {
+  "kind": "per",
+  "anchor": "per_searchable-catalog_filtering_additional-queryables",
+  "title": "Permission 19",
+  "identifier": "/per/searchable-catalog/filtering/additional-queryables",
+  "includedIn": "",
+  "statements": [
+   {
+    "label": "A",
+    "text": "Zero or more of the optional properties listed in Table 8 and Table 9,"
+   },
+   {
+    "label": "B",
+    "text": "Any number of additional properties that are part of the record but are not listed in Table 8 and Table 9."
+   }
+  ]
+ },
+ {
+  "kind": "req",
+  "anchor": "req_searchable-catalog_sorting",
+  "title": "Requirement 77",
+  "identifier": "/req/searchable-catalog/sorting",
+  "includedIn": "Requirements class 14: http://www.opengis.net/spec/ogcapi-records-1/1.0/req/searchable-catalog/sorting",
+  "statements": [
+   {
+    "label": "A",
+    "text": "See http://www.opengis.net/spec/ogcapi-records-1/1.0/req/sorting"
+   }
+  ]
+ },
+ {
+  "kind": "req",
+  "anchor": "req_searchable-catalog_sorting-conformance",
+  "title": "Requirement 78",
+  "identifier": "/req/searchable-catalog/sorting-conformance",
+  "includedIn": "Requirements class 14: http://www.opengis.net/spec/ogcapi-records-1/1.0/req/searchable-catalog/sorting",
+  "statements": [
+   {
+    "label": "A",
+    "text": "A server’s conformance declaration SHALL be retrieved from the /conformance endpoint as defined in the Declaration of conformance classes clause of the OGC API — Features — Part 1: Core Standard."
+   },
+   {
+    "label": "B",
+    "text": "An implementation of this requirements class SHALL declare the following conformance classes in the conformance declaration: http://www.opengis.net/spec/ogcapi-records-1/1.0/conf/searchable-catalog-sorting"
+   }
+  ]
+ },
+ {
+  "kind": "req",
+  "anchor": "req_local-resources-catalog",
+  "title": "Requirement 79",
+  "identifier": "/req/local-resources-catalog/common",
+  "includedIn": "Requirements class 15: http://www.opengis.net/spec/ogcapi-records-1/1.0/req/local-resources-catalog",
+  "statements": [
+   {
+    "label": "A",
+    "text": "See http://www.opengis.net/spec/ogcapi-records-1/1.0/req/record-core"
+   },
+   {
+    "label": "B",
+    "text": "See http://www.opengis.net/spec/ogcapi-records-1/1.0/req/record-collection"
+   },
+   {
+    "label": "C",
+    "text": "See http://www.opengis.net/spec/ogcapi-records-1/1.0/req/autodiscovery"
+   }
+  ]
+ },
+ {
+  "kind": "req",
+  "anchor": "req_local-resources-catalog_conformance",
+  "title": "Requirement 80",
+  "identifier": "/req/local-resources-catalog/conformance",
+  "includedIn": "Requirements class 15: http://www.opengis.net/spec/ogcapi-records-1/1.0/req/local-resources-catalog",
+  "statements": [
+   {
+    "label": "A",
+    "text": "A server’s conformance declaration SHALL be retrieved from the /conformance endpoint as defined in the Declaration of conformance classes clause of the OGC API — Features — Part 1: Core Standard."
+   },
+   {
+    "label": "B",
+    "text": "An implementation of a local resources catalog SHALL declare the following conformance classes in the conformance declaration: http://www.opengis.net/spec/ogcapi-records-1/1.0/conf/local-resources-catalog"
+   },
+   {
+    "label": "C",
+    "text": "A server that supports JSON responses SHALL declare the following conformance classes in the conformance declaration: http://www.opengis.net/spec/ogcapi-features-1/1.0/conf/json"
+   },
+   {
+    "label": "D",
+    "text": "A server that supports HTML responses SHALL declare the following conformance classes in the conformance declaration: http://www.opengis.net/spec/ogcapi-features-1/1.0/conf/html"
+   }
+  ]
+ },
+ {
+  "kind": "req",
+  "anchor": "req_local-resources-catalog_mandatory-catalog-properties",
+  "title": "Requirement 81",
+  "identifier": "/req/local-resources-catalog/mandatory-catalog-properties",
+  "includedIn": "Requirements class 15: http://www.opengis.net/spec/ogcapi-records-1/1.0/req/local-resources-catalog",
+  "statements": [
+   {
+    "label": "A",
+    "text": "The information model of the local resources catalog SHALL contain all the mandatory properties listed in Table 11."
+   }
+  ]
+ },
+ {
+  "kind": "per",
+  "anchor": "per_local-resources-catalog_additional-catalog-properties",
+  "title": "Permission 20",
+  "identifier": "/per/local-resources-catalog/additional-catalog-properties",
+  "includedIn": "",
+  "statements": [
+   {
+    "label": "A",
+    "text": "See Table 15 contains a list of recommended additional properties that MAY be added to the information model of a local resources catalog."
+   }
+  ]
+ },
+ {
+  "kind": "per",
+  "anchor": "per_local-resources-catalog_other-catalog-properties",
+  "title": "Permission 21",
+  "identifier": "/per/local-resources-catalog/other-catalog-properties",
+  "includedIn": "",
+  "statements": [
+   {
+    "label": "A",
+    "text": "A local resources catalog MAY contain any number of other additional properties not listed in Table 11 and Table 15. The meaning of these other additional properties is not specified in this document."
+   }
+  ]
+ },
+ {
+  "kind": "req",
+  "anchor": "req_local-resources-catalog_mandatory-record-properties",
+  "title": "Requirement 82",
+  "identifier": "/req/local-resources-catalog/mandatory-record-properties",
+  "includedIn": "Requirements class 15: http://www.opengis.net/spec/ogcapi-records-1/1.0/req/local-resources-catalog",
+  "statements": [
+   {
+    "label": "A",
+    "text": "Each record accessible via the local resource catalog SHALL contain all the mandatory properties listed in Table 8 and Table 9."
+   }
+  ]
+ },
+ {
+  "kind": "per",
+  "anchor": "per_local-resources-catalog_additional-record-properties",
+  "title": "Permission 22",
+  "identifier": "/per/local-resources-catalog/additional-record-properties",
+  "includedIn": "",
+  "statements": [
+   {
+    "label": "A",
+    "text": "See Table 15 table contains a list of recommended additional properties that MAY be added to the information model of a local resources i.e., to enhance its searchability."
+   }
+  ]
+ },
+ {
+  "kind": "per",
+  "anchor": "per_local-resources-catalog_other-record-properties",
+  "title": "Permission 23",
+  "identifier": "/per/local-resources-catalog/other-record-properties",
+  "includedIn": "",
+  "statements": [
+   {
+    "label": "A",
+    "text": "Each local resources i.e., MAY contain any number of other additional properties not listed in Table 8, Table 9 and Table 15. The meaning of these other additional properties is not specified in this document."
+   }
+  ]
+ },
+ {
+  "kind": "req",
+  "anchor": "req_local-resources-catalog_discovery",
+  "title": "Requirement 83",
+  "identifier": "/req/local-resources-catalog/discovery",
+  "includedIn": "Requirements class 15: http://www.opengis.net/spec/ogcapi-records-1/1.0/req/local-resources-catalog",
+  "statements": [
+   {
+    "label": "A",
+    "text": "The links section of a server’s landing page SHALL include one link (relation: http://www.opengis.net/def/rel/ogc/1.0/ogc-catalog) for each API endpoint (e.g., /collections) that has been instrumented to be a local resources catalog."
+   }
+  ]
+ },
+ {
+  "kind": "req",
+  "anchor": "req_local-resources-catalog_query-parameters_conformance",
+  "title": "Requirement 84",
+  "identifier": "/req/local-resource-catalog/query-parameters/conformance",
+  "includedIn": "Requirements class 16: http://www.opengis.net/spec/ogcapi-records-1/1.0/req/local-resources-catalog/query-parameters",
+  "statements": [
+   {
+    "label": "A",
+    "text": "A server’s conformance declaration SHALL be retrieved from the /conformance endpoint as defined in the Declaration of conformance classes clause of the OGC API — Features — Part 1: Core Standard."
+   },
+   {
+    "label": "B",
+    "text": "An implementation of this requirements class SHALL declare the following conformance classes in the conformance declaration: http://www.opengis.net/spec/ogcapi-records-1/1.0/conf/local-resources-catalog-query-parameters"
+   }
+  ]
+ },
+ {
+  "kind": "req",
+  "anchor": "req_local-resources-catalog_query-parameters",
+  "title": "Requirement 85",
+  "identifier": "/req/local-resources-catalog/query-parameters",
+  "includedIn": "Requirements class 16: http://www.opengis.net/spec/ogcapi-records-1/1.0/req/local-resources-catalog/query-parameters",
+  "statements": [
+   {
+    "label": "A",
+    "text": "The server SHALL, at the local resources endpoint, implement one or more of the Record Core Query Parameters as required to satisfy the server’s search requirements."
+   },
+   {
+    "label": "B",
+    "text": "The set of Record Core Query Parameters implemented at the local resources endpoint SHALL be defined in the server’s API definition document."
+   }
+  ]
+ },
+ {
+  "kind": "req",
+  "anchor": "req_local-resources-catalog_response",
+  "title": "Requirement 86",
+  "identifier": "/req/local-resources-catalog/response",
+  "includedIn": "Requirements class 16: http://www.opengis.net/spec/ogcapi-records-1/1.0/req/local-resources-catalog/query-parameters",
+  "statements": [
+   {
+    "label": "A",
+    "text": "A successful execution of the operation SHALL be reported as a response with a HTTP status code 200."
+   },
+   {
+    "label": "B",
+    "text": "The response SHALL conform to the requirements of the local resources endpoint being extended."
+   },
+   {
+    "label": "C",
+    "text": "The response SHALL only include local resources objects selected by the request (e.g., only collections that satisfy the query predicates are retrieved from the /collections endpoint)."
+   }
+  ]
+ },
+ {
+  "kind": "req",
+  "anchor": "req_local-resources-catalog_filtering-conformance",
+  "title": "Requirement 87",
+  "identifier": "/req/local-resource-catalog/filtering-conformance",
+  "includedIn": "Requirements class 17: http://www.opengis.net/spec/ogcapi-records-1/1.0/req/local-resources-catalog/filtering",
+  "statements": [
+   {
+    "label": "A",
+    "text": "A server’s conformance declaration SHALL be retrieved from the /conformance endpoint as defined in the Declaration of conformance classes clause of the OGC API — Features — Part 1: Core Standard."
+   },
+   {
+    "label": "B",
+    "text": "An implementation of this requirements class SHALL declare the following conformance classes in the conformance declaration: http://www.opengis.net/spec/ogcapi-records-1/1.0/conf/local-resources-catalog-filtering"
+   }
+  ]
+ },
+ {
+  "kind": "req",
+  "anchor": "req_local-resource-catalog_filtering",
+  "title": "Requirement 88",
+  "identifier": "/req/local-resources-catalog/filtering",
+  "includedIn": "Requirements class 17: http://www.opengis.net/spec/ogcapi-records-1/1.0/req/local-resources-catalog/filtering",
+  "statements": [
+   {
+    "label": "A",
+    "text": "See http://www.opengis.net/spec/ogcapi-records-1/1.0/req/filtering"
+   }
+  ]
+ },
+ {
+  "kind": "req",
+  "anchor": "req_local-resources-catalog_filtering_queryables-link",
+  "title": "Requirement 89",
+  "identifier": "/req/features-filter/filtering/queryables-link",
+  "includedIn": "Requirements class 17: http://www.opengis.net/spec/ogcapi-records-1/1.0/req/local-resources-catalog/filtering",
+  "statements": [
+   {
+    "label": "A",
+    "text": "Implementations of this requirements class SHALL, in the links section of the local resources endpoint, include a link (relation: http://www.opengis.net/def/rel/ogc/1.0/queryables)."
+   },
+   {
+    "label": "B",
+    "text": "This link SHALL point to a resource for discovering the list of record properties (and their types) that may be used to construct a filter expressions."
+   }
+  ]
+ },
+ {
+  "kind": "req",
+  "anchor": "req_local-resources-catalog_sorting-confromance",
+  "title": "Requirement 90",
+  "identifier": "/req/local-resources-catalog/sorting-conformance",
+  "includedIn": "Requirements class 18: http://www.opengis.net/spec/ogcapi-records-1/1.0/req/local-resources-catalog/sorting",
+  "statements": [
+   {
+    "label": "A",
+    "text": "A server’s conformance declaration SHALL be retrieved from the /conformance endpoint as defined in the Declaration of conformance classes clause of the OGC API — Features — Part 1: Core Standard."
+   },
+   {
+    "label": "B",
+    "text": "An implementation of this requirements class SHALL declare the following conformance classes in the conformance declaration: http://www.opengis.net/spec/ogcapi-records-1/1.0/conf/local-resources-catalog-sorting"
+   }
+  ]
+ },
+ {
+  "kind": "req",
+  "anchor": "req_local-resources-catalog_sorting",
+  "title": "Requirement 91",
+  "identifier": "/req/local-resources-catalog/sorting",
+  "includedIn": "Requirements class 18: http://www.opengis.net/spec/ogcapi-records-1/1.0/req/local-resources-catalog/sorting",
+  "statements": [
+   {
+    "label": "A",
+    "text": "See http://www.opengis.net/spec/ogcapi-records-1/1.0/req/sorting"
+   }
+  ]
+ },
+ {
+  "kind": "req",
+  "anchor": "req_record-core_default-mediatype",
+  "title": "Requirement 92",
+  "identifier": "/req/record-core/default-mediatype",
+  "includedIn": "Requirements class 1: http://www.opengis.net/spec/ogcapi-records-1/1.0/req/record-core",
+  "statements": [
+   {
+    "label": "A",
+    "text": "If the JSON conformance class is advertised, then the default media type for record content SHALL be GeoJSON (i.e., application/geo+json) and (as per /req/json/record-content”) the record content SHALL include a link (href=”http://www.opengis.net/def/profile/OGC/0/ogc-record”, rel=”profile”) in the “links” section."
+   },
+   {
+    "label": "B",
+    "text": "If the JSON conformance class is not advertised, then the default media type for record content SHALL be HTML (i.e text/html)."
+   }
+  ]
+ },
+ {
+  "kind": "req",
+  "anchor": "req_record-collection_default-mediatype",
+  "title": "Requirement 93",
+  "identifier": "/req/record-collection/default-mediatype",
+  "includedIn": "Requirements class 2: http://www.opengis.net/spec/ogcapi-records-1/1.0/req/record-collection",
+  "statements": [
+   {
+    "label": "A",
+    "text": "If the JSON conformance class is advertised, then the default media type for catalog content SHALL be JSON (i.e., application/ogc-catalog+json)."
+   },
+   {
+    "label": "B",
+    "text": "If the JSON conformance class is not advertised, then the default media type for catalog content SHALL be HTML (i.e., text.html)."
+   }
+  ]
+ },
+ {
+  "kind": "req",
+  "anchor": "req_query-param-profile_definition",
+  "title": "Requirement 94",
+  "identifier": "/req/query-param-profile/definition",
+  "includedIn": "Requirements class 19: http://www.opengis.net/spec/ogcapi-records-1/1.0/req/query-param-profile",
+  "statements": [
+   {
+    "label": "A",
+    "text": "A Records API implementation SHALL support the Profile (profile) parameter for the GET operation."
+   },
+   {
+    "label": "B",
+    "text": "The following OpenAPI 3.0 schema fragment SHALL define the characteristics of the profile parameter: [code block]"
+   },
+   {
+    "label": "C",
+    "text": "Each i.e., SHALL be one of the following: A HTTP(S) URI of a profile, e.g., in the OGC Profile Register (http://www.opengis.net/def/profile); A Safe CURIE of a profile in the OGC Profile Register (e.g., [ogc-profile:my-profile]); A profile identifier (the profileId value in the URI template http://www.opengis.net/def/profile/OGC/0/{profileId})"
+   }
+  ]
+ },
+ {
+  "kind": "per",
+  "anchor": "per_query-param-profile_default",
+  "title": "Permission 24",
+  "identifier": "/per/query-param-profile/default",
+  "includedIn": "",
+  "statements": [
+   {
+    "label": "A",
+    "text": "The server MAY specify a default value for the query parameter “profile”."
+   }
+  ]
+ },
+ {
+  "kind": "per",
+  "anchor": "per_query-param-profile_profiles-of-media-type",
+  "title": "Permission 25",
+  "identifier": "/per/query-param-profile/profiles-of-media-type",
+  "includedIn": "",
+  "statements": [
+   {
+    "label": "A",
+    "text": "For any media type that can represent a resource, the server MAY support only a subset of the profiles offered for the resource."
+   },
+   {
+    "label": "B",
+    "text": "The subset of supported profiles for a media type MAY be empty, too."
+   }
+  ]
+ },
+ {
+  "kind": "rec",
+  "anchor": "rec_query-param-profile_negotiation",
+  "title": "Recommendation 36",
+  "identifier": "/rec/query-param-profile/negotiation",
+  "includedIn": "",
+  "statements": [
+   {
+    "label": "A",
+    "text": "If the server supports one or more of the requested profile(s) for the media type and resource, these profiles SHOULD be used for the response."
+   },
+   {
+    "label": "B",
+    "text": "The profile negotiation SHOULD NOT result in an error, e.g., because a requested profile cannot be provided."
+   }
+  ]
+ },
+ {
+  "kind": "req",
+  "anchor": "req_query-param-profile_response",
+  "title": "Requirement 95",
+  "identifier": "/req/query-param-profile/response",
+  "includedIn": "Requirements class 19: http://www.opengis.net/spec/ogcapi-records-1/1.0/req/query-param-profile",
+  "statements": [
+   {
+    "label": "A",
+    "text": "The query parameter is not required, that is, omitting the parameter in a request SHALL not result in an error."
+   },
+   {
+    "label": "B",
+    "text": "If the media type of the response supports web links in accordance with RFC 8288 Web Linking, the response SHALL include links to the selected profile(s) with the link relation type “profile”."
+   }
+  ]
+ },
+ {
+  "kind": "rec",
+  "anchor": "rec_query-param-profile_link-header",
+  "title": "Recommendation 37",
+  "identifier": "/rec/query-param-profile/link-header",
+  "includedIn": "",
+  "statements": [
+   {
+    "label": "A",
+    "text": "The response SHOULD include links to the selected profile(s) in the HTTP response headers."
+   }
+  ]
+ }
+]

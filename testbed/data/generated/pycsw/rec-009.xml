@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<csw:Record xmlns:csw="http://www.opengis.net/cat/csw/2.0.2" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dct="http://purl.org/dc/terms/" xmlns:ows="http://www.opengis.net/ows">
+  <dc:identifier>rec-009</dc:identifier>
+  <dc:title>Traffic and coast survey 2009</dc:title>
+  <dc:type>model</dc:type>
+  <dc:subject>traffic</dc:subject>
+  <dc:subject>coast</dc:subject>
+  <dc:subject>model</dc:subject>
+  <dct:abstract>A model about traffic and coast. Short description.</dct:abstract>
+  <dct:modified>2023-01-21T12:00:00Z</dct:modified>
+  <dct:references scheme="text/html">https://data.example.org/dataset/forest-inventory</dct:references>
+  <ows:BoundingBox crs="urn:x-ogc:def:crs:EPSG:6.11:4326" dimensions="2"><ows:LowerCorner>55 13</ows:LowerCorner><ows:UpperCorner>57 15</ows:UpperCorner></ows:BoundingBox>
+</csw:Record>

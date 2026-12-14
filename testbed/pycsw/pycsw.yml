@@ -1,0 +1,65 @@
+# Local pycsw for the Records test bed. Its public base URL is a placeholder that the proxy swaps for the address the
+# client used (see proxy/server.mjs).
+server:
+    home: /home/pycsw/pycsw
+    url: http://pycsw.upstream
+    mimetype: application/xml; charset=UTF-8
+    encoding: UTF-8
+    language: en-US
+    maxrecords: 10
+    pretty_print: true
+    gzip_compresslevel: 0
+    domainquerytype: range
+    domaincounts: false
+    spatial_ranking: false
+
+logging:
+    level: WARNING
+
+profiles:
+    - apiso
+
+federatedcatalogues: []
+
+repository:
+    database: sqlite:////data/records.db
+    table: records
+    facets:
+        - type
+        - title
+
+metadata:
+    identification:
+        title: Records test bed (pycsw)
+        description: Local pycsw serving generated seed records. Not a real catalog.
+        keywords:
+            - test
+        keywords_type: theme
+        fees: None
+        accessconstraints: None
+    license:
+        name: CC-BY 4.0 license
+        url: https://creativecommons.org/licenses/by/4.0/
+    provider:
+        name: Test bed
+        url: https://example.org
+    contact:
+        name: Nobody
+        position: None
+        address: None
+        city: None
+        stateorprovince: None
+        postalcode: None
+        country: None
+        phone: None
+        fax: None
+        email: nobody@example.org
+        url: https://example.org
+        hours: None
+        instructions: None
+        role: pointOfContact
+
+manager:
+    transactions: false
+    allowed_ips:
+        - 127.0.0.1
