@@ -8,9 +8,12 @@ import {readLinks, selectLink, resolveHref} from "./links.js";
 import {note, type Note} from "./notes.js";
 import {countMissing, readRecord, type MissingCounts, type RecordItem} from "./record.js";
 import {isUnavailable, probe, skippedNote, unavailableError, type Capability} from "./capabilities.js";
+import {filterRecords, filterToText, operatorsOf} from "./filter.js";
+import {queryables, sortables} from "./schemas.js";
 import {applyLocal, localFilterOf, type LocalFilter} from "./local.js";
 import {profileOf} from "./state.js";
 import {buildSearchUrl, type SearchRequest} from "./request.js";
+import type {Cql2Filter} from "ogc-cql2";
 
 /** Where a search stands, as plain JSON: store it, and give it to {@link resume} later (even in another session). */
 export interface Cursor {
@@ -150,6 +153,7 @@ async function readPage(connection: Connection, url: string, params: string[], c
     const here: string[] = [];
     if (cursor.local && Object.keys(cursor.local).length) {
         records = applyLocal(records, cursor.local);
+        if (cursor.local.filter !== undefined) records = await filterRecords(records, cursor.local.filter as Cql2Filter);
         here.push(...Object.keys(cursor.local));
         notes.push(note("page.filtered-locally", {applied: here, before: read, after: records.length}));
     }
@@ -230,21 +234,50 @@ export function search(connection: Connection, catalog: Catalog | string, reques
     const prepare = async (): Promise<Prepared> => {
         const notes: Note[] = [];
         const wanted = Object.keys(CAPABILITY_OF).filter((k) => (request as Record<string, unknown>)[k] !== undefined);
+        const filterNeeds = request.filter !== undefined ? operatorsOf(request.filter) : request.filterText !== undefined ? ["filter-text"] : [];
+        let queryablesOf: Record<string, object> | undefined;
         if (options.verify) {
             const untested = wanted.map((k) => CAPABILITY_OF[k]!).filter((c) => (connection.capabilities[c]?.verified ?? "untested") === "untested");
+            if (request.sortby !== undefined) {
+                // The sortables document, when the server publishes one, says what `sortby` may use; a probe is the fallback.
+                const doc = await sortables(connection, catalog, options.signal ? {signal: options.signal} : {});
+                if (doc.available) {
+                    const keys = Array.isArray(request.sortby) ? request.sortby : [request.sortby];
+                    const bad = keys.find((k) => !doc.properties.some((p) => p.name === k.property));
+                    if (bad) throw new RecordsError({code: "request.invalid", params: {field: "sortby", reason: "not-sortable", value: bad.property, sortables: doc.properties.map((p) => p.name).join(",")}});
+                    notes.push(note("search.sortby-from-sortables", {count: doc.properties.length}));
+                    untested.splice(0, untested.length, ...untested.filter((c) => c !== "sortby"));
+                } else notes.push(...doc.notes);
+            }
+            if (request.filter !== undefined) {
+                // The filter is checked against the catalog's queryables before any probe, so a filter that cannot be right costs no request of its own.
+                const q = await queryables(connection, catalog, options.signal ? {signal: options.signal} : {});
+                if (q.available && isObj(q.original) && isObj(q.original.properties)) { queryablesOf = q.original.properties as Record<string, object>; await filterToText(request.filter, {queryables: queryablesOf}); }
+                else notes.push(...q.notes);
+            }
+            for (const c of filterNeeds) if ((connection.capabilities[c]?.verified ?? "untested") === "untested") untested.push(c);
             if (untested.length) await probe(connection, catalog, [...new Set(untested)], options.signal ? {signal: options.signal} : {});
         }
         const policy = options.onUnavailable ?? "fail";
         const blocked: {member: string; cap: Capability}[] = [];
         for (const k of wanted) { const cap = connection.capabilities[CAPABILITY_OF[k]!]; if (isUnavailable(cap)) blocked.push({member: k, cap: cap!}); }
+        const filterCap = filterNeeds.map((c) => connection.capabilities[c]).find((c) => isUnavailable(c));
+        if (filterCap) blocked.push({member: request.filter !== undefined ? "filter" : "filterText", cap: filterCap});
         let sent: SearchRequest = request;
         let local: LocalFilter | undefined;
         if (blocked.length) {
             if (policy === "fail") throw unavailableError(blocked[0]!.cap, blocked[0]!.member);
+            if (policy === "local" && blocked.some((b) => b.member === "filterText")) throw unavailableError(blocked.find((b) => b.member === "filterText")!.cap, "filterText");   // text is not evaluated here: use the tree
             const names = blocked.map((b) => b.member);
             sent = Object.fromEntries(Object.entries(request).filter(([k]) => !names.includes(k))) as SearchRequest;
             for (const b of blocked) notes.push(skippedNote(b.cap));
             if (policy === "local") local = localFilterOf(request, names);
+        }
+        if (sent.filter !== undefined) {
+            const {filter, ...rest} = sent;
+            const written = await filterToText(filter, {bboxAsPolygon: connection.tolerance.includes("filter.bbox-literal"), ...(queryablesOf ? {queryables: queryablesOf} : {})});
+            notes.push(...written.notes);
+            sent = {...rest, filterText: written.text};
         }
         let built = buildSearchUrl(itemsUrl, sent);
         const profile = profileOf(connection);

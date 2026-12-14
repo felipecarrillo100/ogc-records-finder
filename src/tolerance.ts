@@ -34,6 +34,8 @@ export const TOLERANCES: readonly ToleranceEntry[] = [
         source: "ArcGIS Hub", note: "record.date-from-epoch"},
     {id: "next.foreign-origin", symptom: "a `next` link on another origin than the one asked (a server behind a proxy that reports its own host)", reading: "it is followed without credentials", strict: "paging stops and a note says why",
         source: "servers behind proxies", note: "page.next-foreign-origin"},
+    {id: "filter.bbox-literal", symptom: "a server that reads a polygon in `S_INTERSECTS` but refuses the `BBOX(...)` literal", reading: "a `BBOX(w, s, e, n)` in the filter text is written as the polygon of the box", strict: "the text is sent as `ogc-cql2` writes it, with `BBOX(...)`",
+        source: "WIS2 GDC (S7-S10, spikes/FINDINGS.md); pycsw refuses both forms", note: "filter.bbox-as-polygon"},
 ];
 
 /** The `tolerance` option: `true` (default) for every entry, `false` for the strict standard reading, or the ids to turn on. */

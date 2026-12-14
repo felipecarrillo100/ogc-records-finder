@@ -22,3 +22,9 @@ All notable changes to `ogc-records-finder` are written here. Versions `0.x.x` a
 - Profiles: the `Profile` interface (experimental) and `ogc-records-finder/profiles` with the `arcgisHub` profile and `suggestProfiles`.
 - Spikes S7 to S10 on the local test bed (`docs/research/s7-s10-local.md`) and probe recordings for eight servers (`test/fixtures/probes`).
 - Docs: `capabilities`.
+- Filtering (Phase 5): `search` takes `filter` (an `ogc-cql2` `Cql2Filter` tree) or `filterText`, sent as CQL2-text; `ogc-cql2` is an optional peer dependency loaded only when used. `filterToText`, `operatorsOf`, `bboxAsPolygon`, `filterRecords`.
+- Operator-level capabilities: `PROBED_FILTER` (`filter-text`, `cql-like`, `cql-in`, `cql-null`, `cql-casei`, `cql-spatial`, `cql-temporal`) are verified by probe; a search with `verify` checks the filter against the queryables first, and `onUnavailable: "local"` evaluates the tree on each page.
+- `queryables`, `sortables` and `facets` (definitions): optional documents read as plain data; an absent one is a result with a note. Sortables decide `sortby` when published.
+- Tolerance `filter.bbox-literal`: a `BBOX(...)` literal is written as a polygon.
+- Docs: `filtering`. Probe recordings for the filter operators on eight servers (`test/fixtures/probes-filter`).
+
