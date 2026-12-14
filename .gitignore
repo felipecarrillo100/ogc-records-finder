@@ -7,3 +7,4 @@ docs/api/
 .DS_Store
 # Raw spike recordings are kept as one archive (spikes/recordings-2026-12-13.tgz); unpack with: tar -xzf spikes/recordings-2026-12-13.tgz -C spikes
 spikes/recordings/
+spikes/recordings-local/

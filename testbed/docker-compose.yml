@@ -2,29 +2,43 @@
 #   http://localhost:8080/<behaviour>/<server>/   through the proxy (see proxy/server.mjs for the behaviours)
 #   http://localhost:5001/                        pygeoapi, direct
 #   http://localhost:8001/                        pycsw, direct
-# Images are the projects' official ones. Pin the tags you tested with in testbed/README.md once they are verified.
+# Images are the projects' official ones, pinned by digest to what was verified on 2026-12-13 (`latest` of that day). To move to newer
+# images: pull, run `npm run testbed:up`, rerun the spikes (SPIKE_LOCAL=1) and compare, then update the digests.
 name: records-testbed
 services:
+  # pygeoapi opens its TinyDB file for writing, so it gets a copy in a volume, never the committed seed file.
+  pygeoapi-data:
+    image: alpine:3
+    command: ["cp", "/seed/records.tinydb", "/data/records.tinydb"]
+    volumes:
+      - ./data/generated/pygeoapi:/seed:ro
+      - pygeoapi-data:/data
   pygeoapi:
-    image: geopython/pygeoapi:latest
+    image: geopython/pygeoapi@sha256:fc8e83e0746f71aa6e5b6e9c4c84aeeb76be58b8b08e8f5458e698f0a8c85e40
+    depends_on:
+      pygeoapi-data: {condition: service_completed_successfully}
     volumes:
       - ./pygeoapi/pygeoapi-config.yml:/pygeoapi/local.config.yml:ro
-      - ./data/generated/pygeoapi/records.tinydb:/data/records.tinydb:ro
+      - pygeoapi-data:/data
     ports: ["5001:80"]
   pycsw-load:
-    image: geopython/pycsw:latest
+    image: geopython/pycsw@sha256:aab9b206137c314b7623d896e6fb7d9da7e67d8524874f5ed0fa61503be83636
+    platform: linux/amd64        # the image is amd64 only; it runs emulated on Apple silicon
+    user: "0"                    # the volume is created owned by root; the server itself runs as the image's own user
     entrypoint: ["/bin/sh", "-c"]
     command:
       - |
         rm -f /data/records.db
-        pycsw-admin.py setup-repository -c /etc/pycsw/pycsw.yml
-        pycsw-admin.py load-records -c /etc/pycsw/pycsw.yml -p /records -r -y
+        /venv/bin/pycsw-admin.py setup-repository -c /etc/pycsw/pycsw.yml
+        /venv/bin/pycsw-admin.py load-records -c /etc/pycsw/pycsw.yml -p /records -r -y
+        chmod -R a+rwX /data
     volumes:
       - ./pycsw/pycsw.yml:/etc/pycsw/pycsw.yml:ro
       - ./data/generated/pycsw:/records:ro
       - pycsw-data:/data
   pycsw:
-    image: geopython/pycsw:latest
+    image: geopython/pycsw@sha256:aab9b206137c314b7623d896e6fb7d9da7e67d8524874f5ed0fa61503be83636
+    platform: linux/amd64
     depends_on:
       pycsw-load: {condition: service_completed_successfully}
     environment:
@@ -46,3 +60,4 @@ services:
     ports: ["8080:8080"]
 volumes:
   pycsw-data:
+  pygeoapi-data:

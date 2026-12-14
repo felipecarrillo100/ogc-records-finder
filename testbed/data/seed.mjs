@@ -59,7 +59,9 @@ records.forEach((r, i) => {
     tiny._default[String(i + 1)] = {
         id: r.id, conformsTo: ["http://www.opengis.net/spec/ogcapi-records-1/1.0/conf/record-core"], type: "Feature",
         time: r.time, geometry: r.geometry,
-        properties: {created: r.created, updated: r.updated, type: r.type, title: r.title, description: r.description, keywords: r.keywords, externalId: r.id},
+        properties: {created: r.created, updated: r.updated, type: r.type, title: r.title, description: r.description, keywords: r.keywords, externalId: r.id,
+            // pygeoapi's TinyDB provider answers `q` from this property (its own loader adds it); without it `q` finds nothing
+            "_metadata-anytext": [r.title, r.description, ...r.keywords].join(" ")},
         links: r.links.map((l) => ({href: l.href, rel: l.rel ?? "item", type: l.type || undefined, title: l.title})),
     };
 });
