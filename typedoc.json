@@ -1,6 +1,9 @@
 {
   "$schema": "https://typedoc.org/schema.json",
-  "entryPoints": ["src/index.ts"],
+  "entryPoints": [
+    "src/index.ts",
+    "src/testing/index.ts"
+  ],
   "out": "build/docs",
   "tsconfig": "tsconfig.json",
   "name": "ogc-records-finder",
@@ -8,13 +11,37 @@
   "excludePrivate": true,
   "excludeInternal": true,
   "excludeExternals": true,
-  "externalPattern": ["**/node_modules/**"],
-  "sort": ["kind", "alphabetical"],
-  "validation": {"notExported": false, "invalidLink": true, "notDocumented": true},
-  "requiredToBeDocumented": ["Class", "Function", "Method", "Interface", "TypeAlias", "Enum", "Variable", "Property", "Accessor", "Constructor"],
+  "externalPattern": [
+    "**/node_modules/**"
+  ],
+  "sort": [
+    "kind",
+    "alphabetical"
+  ],
+  "validation": {
+    "notExported": false,
+    "invalidLink": true,
+    "notDocumented": true
+  },
+  "requiredToBeDocumented": [
+    "Class",
+    "Function",
+    "Method",
+    "Interface",
+    "TypeAlias",
+    "Enum",
+    "Variable",
+    "Property",
+    "Accessor",
+    "Constructor"
+  ],
   "categorizeByGroup": false,
   "defaultCategory": "Other",
-  "navigation": {"includeCategories": true, "includeGroups": false, "includeFolders": false},
+  "navigation": {
+    "includeCategories": true,
+    "includeGroups": false,
+    "includeFolders": false
+  },
   "searchInComments": true,
   "hideGenerator": true,
   "disableSources": true

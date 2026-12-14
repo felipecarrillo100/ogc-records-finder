@@ -3,19 +3,55 @@
   "version": "0.0.1",
   "private": true,
   "description": "Read-only OGC API – Records client for web map applications: discover catalogs, search and count records, filter with CQL2, and turn record links into ranked access options, with every server difference reported, not hidden",
-  "keywords": ["ogc", "ogc-api", "ogc-api-records", "records", "catalog", "catalogue", "metadata", "discovery", "cql2", "gis", "geospatial", "typescript"],
-  "repository": {"type": "git", "url": "git+https://github.com/felipecarrillo100/ogc-records-finder.git"},
-  "bugs": {"url": "https://github.com/felipecarrillo100/ogc-records-finder/issues"},
+  "keywords": [
+    "ogc",
+    "ogc-api",
+    "ogc-api-records",
+    "records",
+    "catalog",
+    "catalogue",
+    "metadata",
+    "discovery",
+    "cql2",
+    "gis",
+    "geospatial",
+    "typescript"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/felipecarrillo100/ogc-records-finder.git"
+  },
+  "bugs": {
+    "url": "https://github.com/felipecarrillo100/ogc-records-finder/issues"
+  },
   "homepage": "https://github.com/felipecarrillo100/ogc-records-finder#readme",
   "license": "MIT",
   "type": "module",
-  "engines": {"node": ">=20"},
+  "engines": {
+    "node": ">=20"
+  },
   "sideEffects": false,
-  "files": ["lib/", "src/", "README.md", "CHANGELOG.md", "LICENSE", "api/"],
+  "files": [
+    "lib/",
+    "src/",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "api/"
+  ],
   "main": "./lib/index.js",
   "types": "./lib/index.d.ts",
   "exports": {
-    ".": {"types": "./lib/index.d.ts", "import": "./lib/index.js", "default": "./lib/index.js"},
+    ".": {
+      "types": "./lib/index.d.ts",
+      "import": "./lib/index.js",
+      "default": "./lib/index.js"
+    },
+    "./testing": {
+      "types": "./lib/testing/index.d.ts",
+      "import": "./lib/testing/index.js",
+      "default": "./lib/testing/index.js"
+    },
     "./package.json": "./package.json"
   },
   "scripts": {
@@ -37,7 +73,9 @@
     "testbed:down": "docker compose -f testbed/docker-compose.yml down -v",
     "prepublishOnly": "npm run verify"
   },
-  "peerDependencies": {"ogc-cql2": "^1.7.0"},
+  "peerDependencies": {
+    "ogc-cql2": "^1.7.0"
+  },
   "devDependencies": {
     "@types/node": "^22.20.5",
     "@vitest/coverage-v8": "^4.1.12",
