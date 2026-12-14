@@ -32,6 +32,9 @@
     "verify:library": "npm run typecheck:library && npm test && npm run build && npm run lint",
     "docs": "typedoc",
     "docs:check": "typedoc --emit none --treatValidationWarningsAsErrors",
+    "testbed:seed": "node testbed/data/seed.mjs",
+    "testbed:up": "docker compose -f testbed/docker-compose.yml up -d",
+    "testbed:down": "docker compose -f testbed/docker-compose.yml down -v",
     "prepublishOnly": "npm run verify"
   },
   "peerDependencies": {"ogc-cql2": "^1.7.0"},

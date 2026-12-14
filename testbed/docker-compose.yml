@@ -1,0 +1,48 @@
+# The local Records test bed: `npm run testbed:up` (or `docker compose -f testbed/docker-compose.yml up -d`).
+#   http://localhost:8080/<behaviour>/<server>/   through the proxy (see proxy/server.mjs for the behaviours)
+#   http://localhost:5001/                        pygeoapi, direct
+#   http://localhost:8001/                        pycsw, direct
+# Images are the projects' official ones. Pin the tags you tested with in testbed/README.md once they are verified.
+name: records-testbed
+services:
+  pygeoapi:
+    image: geopython/pygeoapi:latest
+    volumes:
+      - ./pygeoapi/pygeoapi-config.yml:/pygeoapi/local.config.yml:ro
+      - ./data/generated/pygeoapi/records.tinydb:/data/records.tinydb:ro
+    ports: ["5001:80"]
+  pycsw-load:
+    image: geopython/pycsw:latest
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        rm -f /data/records.db
+        pycsw-admin.py setup-repository -c /etc/pycsw/pycsw.yml
+        pycsw-admin.py load-records -c /etc/pycsw/pycsw.yml -p /records -r -y
+    volumes:
+      - ./pycsw/pycsw.yml:/etc/pycsw/pycsw.yml:ro
+      - ./data/generated/pycsw:/records:ro
+      - pycsw-data:/data
+  pycsw:
+    image: geopython/pycsw:latest
+    depends_on:
+      pycsw-load: {condition: service_completed_successfully}
+    environment:
+      PYCSW_CONFIG: /etc/pycsw/pycsw.yml
+    volumes:
+      - ./pycsw/pycsw.yml:/etc/pycsw/pycsw.yml:ro
+      - pycsw-data:/data
+    ports: ["8001:8000"]
+  proxy:
+    image: node:22-alpine
+    working_dir: /app
+    command: ["node", "server.mjs"]
+    environment:
+      PORT: "8080"
+      UPSTREAMS: '{"pygeoapi":"http://pygeoapi:80","pycsw":"http://pycsw:8000"}'
+    volumes:
+      - ./proxy/server.mjs:/app/server.mjs:ro
+    depends_on: [pygeoapi, pycsw]
+    ports: ["8080:8080"]
+volumes:
+  pycsw-data:

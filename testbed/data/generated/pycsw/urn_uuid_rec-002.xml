@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<csw:Record xmlns:csw="http://www.opengis.net/cat/csw/2.0.2" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dct="http://purl.org/dc/terms/" xmlns:ows="http://www.opengis.net/ows">
+  <dc:identifier>urn:uuid:rec-002</dc:identifier>
+  <dc:title>Coast and soil survey 2002</dc:title>
+  <dc:type>series</dc:type>
+  <dc:subject>coast</dc:subject>
+  <dc:subject>soil</dc:subject>
+  <dc:subject>series</dc:subject>
+  <dct:abstract>A series about coast and soil. Short description.</dct:abstract>
+  <dct:modified>2024-03-22T12:00:00Z</dct:modified>
+  <dct:references scheme="image/tiff; application=geotiff">https://data.example.org/files/dem.tif</dct:references>
+  <dct:references scheme="text/html">https://doi.org/10.1234/example</dct:references>
+  <ows:BoundingBox crs="urn:x-ogc:def:crs:EPSG:6.11:4326" dimensions="2"><ows:LowerCorner>45 4</ows:LowerCorner><ows:UpperCorner>47 6</ows:UpperCorner></ows:BoundingBox>
+</csw:Record>

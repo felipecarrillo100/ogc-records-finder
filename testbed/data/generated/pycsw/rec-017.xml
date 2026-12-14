@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<csw:Record xmlns:csw="http://www.opengis.net/cat/csw/2.0.2" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dct="http://purl.org/dc/terms/" xmlns:ows="http://www.opengis.net/ows">
+  <dc:identifier>rec-017</dc:identifier>
+  <dc:title>Ocean and water survey 2017</dc:title>
+  <dc:type>series</dc:type>
+  <dc:subject>ocean</dc:subject>
+  <dc:subject>water</dc:subject>
+  <dc:subject>series</dc:subject>
+  <dct:abstract>A series about ocean and water. Short description.</dct:abstract>
+  <dct:modified>2023-09-21T12:00:00Z</dct:modified>
+
+</csw:Record>

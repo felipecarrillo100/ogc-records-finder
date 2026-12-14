@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<csw:Record xmlns:csw="http://www.opengis.net/cat/csw/2.0.2" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dct="http://purl.org/dc/terms/" xmlns:ows="http://www.opengis.net/ows">
+  <dc:identifier>urn:uuid:rec-029</dc:identifier>
+  <dc:title>Traffic and coast survey 2029</dc:title>
+  <dc:type>model</dc:type>
+  <dc:subject>traffic</dc:subject>
+  <dc:subject>coast</dc:subject>
+  <dc:subject>model</dc:subject>
+  <dct:abstract>A model about traffic and coast. Short description.</dct:abstract>
+  <dct:modified>2023-03-25T12:00:00Z</dct:modified>
+  <dct:references scheme="image/tiff; application=geotiff">https://data.example.org/files/dem.tif</dct:references>
+  <dct:references scheme="text/html">https://doi.org/10.1234/example</dct:references>
+</csw:Record>
