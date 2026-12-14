@@ -8,3 +8,7 @@ All notable changes to `ogc-records-finder` are written here. Versions `0.x.x` a
 - Transport (Phase 1): `createTransport` with an injected `fetch`, `AbortSignal`, timeouts, `proxify`, and credentials sent only to the connection's origin and an allow-list.
 - `RecordsError` (one error type, plain data with `toJSON` and `fromJSON`), its stable codes, `isCancelled`, and `note`. Error bodies are read in the six shapes the field uses; HTML and XML are never shown, only a bounded excerpt.
 - `ogc-records-finder/testing`: `replayFetch`, `recordFetch`, `trimBody` and the `Fixture` format, for offline tests of a client.
+- Records core (Phase 2): `connect` (URL tolerance, conformance grouped by family, kind detection), `catalogs` and `getCatalog`, `search` (async pages, `first()`, `records()`), `resume` with a plain-JSON `Cursor`, `count` (never `limit=0`), `getRecord`, and the record model with `time` and counts of records without geometry or time. Every page carries `curl` and `plan`.
+- The request builder `buildSearchUrl` refuses invalid input (`request.invalid`) before anything is sent.
+- Field tolerance read by the core: an envelope with a `jsonLink` is followed once (GeoNetwork 5), `f=json` is retried when a landing page is not JSON, and a landing page that answers only with or without a trailing slash is found. Each is a note.
+- Docs: `concepts` and `searching`, compiled by the test suite. The API surface is recorded in `api/ogc-records-finder.api.txt`.
