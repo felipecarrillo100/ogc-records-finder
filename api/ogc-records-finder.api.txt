@@ -1,0 +1,387 @@
+## ogc-records-finder
+type Bbox
+type BodyKind
+type BuiltRequest
+type Catalog
+type CatalogList
+type CatalogsOptions
+type ConformanceGroups
+type ConnectOptions
+type Connection
+type Contact
+type Count
+type Cursor
+const ERROR_CODES
+type ErrorCode
+const JSON_TYPES
+type JsonResponse
+type LandingParts
+type Link
+type MissingCounts
+type Note
+type Page
+type PageTotals
+type ProblemDetails
+type RecordGeometry
+type RecordItem
+type RecordTime
+class RecordsError
+type RecordsErrorData
+type RequestOptions
+type RequestPlan
+type SearchOptions
+type SearchRequest
+type SearchResults
+type SelectedLink
+type SentRequest
+type ServerKind
+type SortKey
+type TimeInterval
+type TimePrecision
+type Transport
+type TransportOptions
+type TransportResponse
+function buildSearchUrl
+function catalogs
+function checkBbox
+function connect
+function count
+function countMissing
+function createTransport
+function curlFor
+function findLinks
+function formatDatetime
+function getCatalog
+function getRecord
+function groupConformance
+function isCancelled
+function isRecordsError
+function isRel
+function landingFromUrl
+function mediaType
+function note
+function readCatalog
+function readLinks
+function readRecord
+function readTime
+function resolveHref
+function resume
+function search
+function selectLink
+
+### BuiltRequest
+params
+url
+
+### Catalog
+crawlable
+description?
+extent?
+id
+itemType?
+itemsUrl
+keywords?
+links
+original
+searchable
+title
+
+### CatalogList
+catalogs
+notes
+
+### CatalogsOptions
+maxPages?
+signal?
+
+### ConformanceGroups
+all
+common
+features
+filter
+other
+records
+stac
+
+### ConnectOptions
+credentials?
+credentialsOrigins?
+fetch?
+formatFallback?
+maxExcerpt?
+proxify?
+requestHeaders?
+signal?
+timeoutMs?
+
+### Connection
+conformance
+description?
+givenUrl?
+kind
+landingUrl
+links
+notes
+preselected?
+title?
+
+### Count
+notes
+quality
+request
+value?
+
+### Cursor
+fetched
+pages
+url
+
+### JsonResponse
+data
+response
+
+### LandingParts
+derived
+landing
+preselected?
+
+### Link
+href
+hreflang?
+rel?
+templated?
+title?
+type?
+
+### MissingCounts
+both
+geometry
+time
+
+### Note
+code
+params?
+
+### Page
+curl
+missing
+next
+notes
+numberMatched?
+numberMatchedIsLowerBound?
+numberReturned
+plan
+records
+request
+totals
+
+### PageTotals
+pages
+records
+
+### ProblemDetails
+detail?
+instance?
+status?
+title?
+type?
+
+### RecordGeometry
+coordinates?
+geometries?
+type
+
+### RecordItem
+bbox?
+conformsTo?
+contacts?
+created?
+description?
+externalIds?
+formats?
+geometry
+id
+keywords?
+language?
+license?
+linkTemplates?
+links
+original
+properties
+themes?
+time
+title?
+type?
+updated?
+
+### RecordTime
+end?
+endOpen?
+instant?
+kind
+precision
+start?
+startOpen?
+
+### RecordsError
+static fromJSON
+bodyKind?
+code
+excerpt?
+params?
+problem?
+status?
+toJSON
+url?
+
+### RecordsErrorData
+bodyKind?
+code
+excerpt?
+params?
+problem?
+status?
+url?
+
+### RequestOptions
+accept?
+allowStatus?
+body?
+headers?
+method?
+signal?
+
+### RequestPlan
+atServer
+here
+
+### SearchOptions
+maxPages?
+maxRecords?
+signal?
+
+### SearchRequest
+bbox?
+datetime?
+externalIds?
+ids?
+limit?
+properties?
+q?
+sortby?
+type?
+
+### SearchResults
+first
+records
+
+### SelectedLink
+guess
+link
+
+### SentRequest
+method
+url
+
+### SortKey
+direction?
+property
+
+### TimeInterval
+end?
+start?
+
+### Transport
+isCredentialed
+json
+origin
+request
+
+### TransportOptions
+credentials?
+credentialsOrigins?
+fetch?
+maxExcerpt?
+proxify?
+requestHeaders?
+signal?
+timeoutMs?
+
+### TransportResponse
+headers
+status
+text
+url
+
+## ogc-records-finder/testing
+type FeatureTrim
+type Fixture
+type FixtureEntry
+const KEPT_HEADERS
+type RecordOptions
+type RecordedCall
+type RecordingFetch
+type ReplayFetch
+type ReplayOptions
+type TrimInfo
+type TrimOptions
+type TrimResult
+function keptHeaders
+function matchKey
+function recordFetch
+function replayFetch
+function trimBody
+
+### FeatureTrim
+from
+to
+
+### Fixture
+entries
+recordedAt?
+server
+source
+synthetic?
+
+### FixtureEntry
+body
+comment?
+headers
+method
+status
+trimmed?
+url
+
+### RecordOptions
+fetch?
+maxFeatures?
+maxString?
+recordedAt?
+server
+source
+
+### RecordedCall
+headers
+method
+url
+
+### RecordingFetch
+fixture
+
+### ReplayFetch
+calls
+
+### ReplayOptions
+onMiss?
+
+### TrimInfo
+features?
+strings?
+
+### TrimOptions
+maxFeatures?
+maxString?
+
+### TrimResult
+body
+trimmed?

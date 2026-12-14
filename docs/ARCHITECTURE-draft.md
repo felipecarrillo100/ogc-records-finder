@@ -455,3 +455,4 @@ Nothing in this table needs a MapEvolution-specific field in our core.
 | D15 | The profile interface is experimental until a second profile uses it | Do not freeze an interface proven only once | 2026-12-13 |
 | D16 | We depend on `ogc-cql2` (peer dependency, version range) and use its `Cql2Filter` | One filter tree across the application, stac-finder and ria-geotiff; one owner for both libraries | 2026-12-13 |
 | D17 | `0.x.x` releases are flexible and may break; the API freezes at `1.0.0` | Learn from the first clients before committing | 2026-12-13 |
+| D18 | A JSON envelope with only a `jsonLink` (GeoNetwork 5) is followed once and noted (`document.json-link-followed`); the landing URL is never stripped of `/api` (it is a common landing path) | Phase 2: scenario recording found both | 2026-12-13 |
