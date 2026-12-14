@@ -36,6 +36,7 @@
     "src/",
     "docs/concepts.md",
     "docs/searching.md",
+    "docs/access.md",
     "README.md",
     "CHANGELOG.md",
     "LICENSE",
@@ -48,6 +49,11 @@
       "types": "./lib/index.d.ts",
       "import": "./lib/index.js",
       "default": "./lib/index.js"
+    },
+    "./resolver": {
+      "types": "./lib/resolver/index.d.ts",
+      "import": "./lib/resolver/index.js",
+      "default": "./lib/resolver/index.js"
     },
     "./testing": {
       "types": "./lib/testing/index.d.ts",

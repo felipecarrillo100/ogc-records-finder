@@ -9,7 +9,7 @@ import ts from "typescript";
 import {expect, it} from "vitest";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const ENTRIES: [string, string][] = [["ogc-records-finder", "src/index.ts"], ["ogc-records-finder/testing", "src/testing/index.ts"]];
+const ENTRIES: [string, string][] = [["ogc-records-finder", "src/index.ts"], ["ogc-records-finder/resolver", "src/resolver/index.ts"], ["ogc-records-finder/testing", "src/testing/index.ts"]];
 
 function surface(): string {
     const program = ts.createProgram(ENTRIES.map(([, file]) => join(root, file)), {target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext,
