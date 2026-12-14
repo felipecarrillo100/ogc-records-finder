@@ -1,2 +1,6 @@
-/** The name of this package. A placeholder that keeps the build, the tests and the docs wired until Phase 1 brings the first real code. */
-export const PACKAGE_NAME = "ogc-records-finder" as const;
+export {ERROR_CODES, RecordsError, isCancelled, isRecordsError} from "./errors.js";
+export type {BodyKind, ErrorCode, ProblemDetails, RecordsErrorData} from "./errors.js";
+export {note} from "./notes.js";
+export type {Note} from "./notes.js";
+export {createTransport} from "./transport.js";
+export type {JsonResponse, RequestOptions, Transport, TransportOptions, TransportResponse} from "./transport.js";
