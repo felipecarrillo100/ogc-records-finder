@@ -1,0 +1,10 @@
+node_modules/
+lib/
+coverage/
+docs/api/
+*.tgz.tmp
+.idea/
+.DS_Store
+# Raw spike recordings are kept as one archive (spikes/recordings-2026-12-13.tgz); unpack with: tar -xzf spikes/recordings-2026-12-13.tgz -C spikes
+spikes/recordings/
+testbed/data/generated/
