@@ -13,7 +13,7 @@ import {describe, expect, it} from "vitest";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const COMPILER_PATHS: Record<string, string[]> = {
-    "ogc-records-finder": ["src/index.ts"], "ogc-records-finder/resolver": ["src/resolver/index.ts"], "ogc-records-finder/testing": ["src/testing/index.ts"],
+    "ogc-records-finder": ["src/index.ts"], "ogc-records-finder/resolver": ["src/resolver/index.ts"], "ogc-records-finder/profiles": ["src/profiles/index.ts"], "ogc-records-finder/testing": ["src/testing/index.ts"],
 };
 const LUCIAD_STUB: string[] = [];
 const ENTRIES = Object.entries(COMPILER_PATHS).filter(([, [file]]) => existsSync(join(root, file)));

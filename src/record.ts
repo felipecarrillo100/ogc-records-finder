@@ -1,6 +1,7 @@
 // Layer 2: the record model. A record mirrors the standard (Part 1, Record Core); the original JSON is always kept next to
 // a few derived helpers, which are never a replacement for it.
 import {readLinks, type Link} from "./links.js";
+import {note, type Note} from "./notes.js";
 import {readTime, type RecordTime} from "./time.js";
 
 /** A GeoJSON geometry, or a geometry-like object as a server sent it. The library never invents or changes one. */
@@ -60,6 +61,8 @@ export interface RecordItem {
     externalIds?: unknown[];
     /** The formats the resource can be had in, from `properties.formats`, as sent. */
     formats?: unknown[];
+    /** What the library tolerated or did not understand while reading this record. Absent when nothing. */
+    notes?: Note[];
     /** The record exactly as the server sent it. */
     original: unknown;
 }
@@ -72,7 +75,9 @@ const textList = (v: unknown): string[] | undefined => (Array.isArray(v) ? v.fil
  * Reads one record. `base` is the URL of the page it came from, against which link targets are resolved. A malformed member is
  * left out of the helpers (it stays in `original`); nothing here throws.
  */
-export function readRecord(json: unknown, base: string): RecordItem {
+export function readRecord(json: unknown, base: string, tolerance?: readonly string[]): RecordItem {
+    const tol = tolerance ?? ["time.null-interval", "created.epoch"];
+    const notes: Note[] = [];
     const o = isObject(json) ? json : {};
     const props = isObject(o.properties) ? o.properties : {};
     const rawId = o.id ?? props.id ?? props.identifier;
@@ -90,9 +95,24 @@ export function readRecord(json: unknown, base: string): RecordItem {
     if (title) r.title = title;
     if (description) r.description = description;
     if (type) r.type = type;
-    const created = text(props.created), updated = text(props.updated);
+    const date = (name: "created" | "updated"): string | undefined => {
+        const v = props[name];
+        if (typeof v === "number" && Number.isFinite(v)) {
+            if (!tol.includes("created.epoch")) { notes.push(note("record.date-not-understood", {member: name})); return undefined; }
+            const ms = v < 1e11 ? v * 1000 : v;
+            notes.push(note("record.date-from-epoch", {member: name}));
+            return new Date(ms).toISOString();
+        }
+        return text(v);
+    };
+    const created = date("created"), updated = date("updated");
     if (created) r.created = created;
     if (updated) r.updated = updated;
+    const tm = o.time;
+    if (isObject(tm) && Array.isArray(tm.interval) && tm.interval.length === 2 && tm.interval[0] === null && tm.interval[1] === null) {
+        notes.push(note(tol.includes("time.null-interval") ? "record.time-null-interval" : "record.time-not-understood"));
+    }
+    if (notes.length) r.notes = notes;
     const keywords = textList(props.keywords);
     if (keywords) r.keywords = keywords;
     if (Array.isArray(props.themes)) r.themes = props.themes;

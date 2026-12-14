@@ -5,9 +5,10 @@ import type {JsonResponse, RequestOptions, Transport} from "./transport.js";
 
 const REAL_MEMBERS = ["links", "collections", "features", "records", "conformsTo", "queryables", "properties", "type", "id"];
 
-/** Reads a JSON document. Follows a `jsonLink` once when the answer is an envelope without any of the document's own members. */
-export async function getDocument<T = unknown>(transport: Transport, url: string, options: RequestOptions, notes: Note[]): Promise<JsonResponse<T>> {
+/** Reads a JSON document. Follows a `jsonLink` once (when `tolerant`, the `envelope.json-link` tolerance) when the answer is an envelope without any of the document's own members. */
+export async function getDocument<T = unknown>(transport: Transport, url: string, options: RequestOptions, notes: Note[], tolerant = true): Promise<JsonResponse<T>> {
     const first = await transport.json<T>(url, options);
+    if (!tolerant) return first;
     const d = first.data as unknown;
     if (d && typeof d === "object" && !Array.isArray(d)) {
         const o = d as Record<string, unknown>;

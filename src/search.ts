@@ -1,11 +1,15 @@
 // Layer 2: searching a catalog. Paging goes only by the `next` link the server sent, never by offsets we compute.
 import type {Catalog} from "./catalogs.js";
-import {transportOf, type Connection} from "./connect.js";
+import type {Connection} from "./connect.js";
+import {transportOf} from "./state.js";
 import {getDocument} from "./document.js";
 import {RecordsError} from "./errors.js";
 import {readLinks, selectLink, resolveHref} from "./links.js";
 import {note, type Note} from "./notes.js";
 import {countMissing, readRecord, type MissingCounts, type RecordItem} from "./record.js";
+import {isUnavailable, probe, skippedNote, unavailableError, type Capability} from "./capabilities.js";
+import {applyLocal, localFilterOf, type LocalFilter} from "./local.js";
+import {profileOf} from "./state.js";
 import {buildSearchUrl, type SearchRequest} from "./request.js";
 
 /** Where a search stands, as plain JSON: store it, and give it to {@link resume} later (even in another session). */
@@ -16,6 +20,8 @@ export interface Cursor {
     fetched: number;
     /** Pages read so far. */
     pages: number;
+    /** Parameters the server did not honour and that are applied here, on each page, when the caller chose `onUnavailable: "local"`. */
+    local?: LocalFilter;
 }
 
 /** What the request cost: which parameters the server was asked to apply, and which are applied here. */
@@ -76,6 +82,14 @@ export interface SearchOptions {
     maxRecords?: number;
     /** Stops after this many pages. Default 100. */
     maxPages?: number;
+    /**
+     * What to do with a parameter the server is known not to honour (verified `ignored`, `refused` or `failed`): `"fail"` (default) throws
+     * an `unavailable` error; `"skip"` leaves it out and says so in a note; `"local"` leaves it out and applies it to each page read,
+     * flagged "this page only" (the server's totals and paging do not change).
+     */
+    onUnavailable?: "fail" | "skip" | "local";
+    /** Probe, before the first request, the parameters of this request whose capability is still untested. Default false: a search never probes unasked. */
+    verify?: boolean;
 }
 
 /** The result of {@link search}: pages are read one at a time, as the application asks for them. */
@@ -116,28 +130,43 @@ function recordsOf(doc: Record<string, unknown>, notes: Note[]): unknown[] {
     return [];
 }
 
-async function readPage(connection: Connection, url: string, params: string[], cursor: Cursor, signal?: AbortSignal): Promise<Page> {
+async function readPage(connection: Connection, url: string, params: string[], cursor: Cursor, signal: AbortSignal | undefined, extra: Note[]): Promise<Page> {
     const t = transportOf(connection);
-    const notes: Note[] = [];
-    const {data, response} = await getDocument<unknown>(t, url, {...(signal ? {signal} : {}), accept: ACCEPT}, notes);
+    const tol = connection.tolerance;
+    const notes: Note[] = [...extra];
+    const {data, response} = await getDocument<unknown>(t, url, {...(signal ? {signal} : {}), accept: ACCEPT}, notes, tol.includes("envelope.json-link"));
     if (!isObj(data)) throw new RecordsError({code: "response.invalid-json", url: response.url, status: response.status, params: {reason: "not-an-object"}});
-    const records = recordsOf(data, notes).map((r) => readRecord(r, url));
+    let records = recordsOf(data, notes).map((r) => readRecord(r, url, tol));
+    const profile = profileOf(connection);
+    if (profile?.read) {
+        let changed = 0;
+        records = records.map((r) => { const x = profile.read!(r, connection); if (x) changed++; return x ?? r; });
+        if (changed) notes.push(note("profile.record-changed", {profile: profile.name, count: changed}));
+    }
     for (const r of records) if (!r.id) notes.push(note("record.without-id"));
     const matched = typeof data.numberMatched === "number" && Number.isFinite(data.numberMatched) ? data.numberMatched : undefined;
     const returned = typeof data.numberReturned === "number" ? data.numberReturned : records.length;
+    const read = records.length;
+    const here: string[] = [];
+    if (cursor.local && Object.keys(cursor.local).length) {
+        records = applyLocal(records, cursor.local);
+        here.push(...Object.keys(cursor.local));
+        notes.push(note("page.filtered-locally", {applied: here, before: read, after: records.length}));
+    }
     const links = readLinks(data.links, url);
     const nextLink = selectLink(links, "next");
     let next: Cursor | null = null;
     const totals = {records: cursor.fetched + records.length, pages: cursor.pages + 1};
     if (nextLink) {
-        if (!t.isCredentialed(nextLink.link.href)) notes.push(note("page.next-foreign-origin", {origin: safeOrigin(nextLink.link.href)}));
+        const foreign = !t.isCredentialed(nextLink.link.href);
+        if (foreign) notes.push(note("page.next-foreign-origin", {origin: safeOrigin(nextLink.link.href), followed: tol.includes("next.foreign-origin")}));
         if (nextLink.guess) notes.push(note("page.next-type-guessed"));
-        next = {url: nextLink.link.href, fetched: totals.records, pages: totals.pages};
+        if (!foreign || tol.includes("next.foreign-origin")) next = {url: nextLink.link.href, fetched: totals.records, pages: totals.pages, ...(cursor.local ? {local: cursor.local} : {})};
     }
     if (matched !== undefined && matched === MAX_NUMBER_MATCHED) notes.push(note("page.matched-capped", {cap: MAX_NUMBER_MATCHED}));
     return {
         records, numberReturned: returned, next, request: {method: "GET", url: response.url}, curl: curlFor(response.url),
-        plan: {atServer: params, here: []}, missing: countMissing(records), totals, notes,
+        plan: {atServer: params, here}, missing: countMissing(records), totals, notes,
         ...(matched !== undefined ? {numberMatched: matched} : {}),
         ...(matched === MAX_NUMBER_MATCHED ? {numberMatchedIsLowerBound: true} : {}),
     };
@@ -147,20 +176,30 @@ function safeOrigin(url: string): string {
     try { return new URL(url).origin; } catch { return url; }
 }
 
-function results(connection: Connection, startUrl: string, params: string[], start: Cursor, options: SearchOptions): SearchResults {
+interface Prepared {
+    url: string;
+    params: string[];
+    local?: LocalFilter;
+    notes: Note[];
+}
+
+function results(connection: Connection, prepare: () => Promise<Prepared>, start: Cursor, options: SearchOptions): SearchResults {
     async function* pages(): AsyncGenerator<Page> {
         const maxPages = options.maxPages ?? 100;
         const seen = new Set<string>();
-        let url: string | undefined = startUrl;
-        let cursor = start;
+        const first = await prepare();
+        let url: string | undefined = first.url;
+        let cursor: Cursor = {...start, ...(first.local && Object.keys(first.local).length ? {local: first.local} : {})};
+        let extra: Note[] = first.notes;
         while (url) {
             if (seen.has(url)) return;      // a server whose `next` points back at a page already read must not loop us
             seen.add(url);
-            const page = await readPage(connection, url, params, cursor, options.signal);
+            const page = await readPage(connection, url, first.params, cursor, options.signal, extra);
+            extra = [];
             yield page;
             if (options.maxRecords !== undefined && page.totals.records >= options.maxRecords) return;
             if (page.totals.pages >= (start.pages + maxPages)) return;
-            if (page.records.length === 0 && page.next) return;     // an empty page with a `next` is a server that never ends
+            if (page.numberReturned === 0 && page.next) return;     // an empty page with a `next` is a server that never ends
             url = page.next?.url;
             if (page.next) cursor = page.next;
         }
@@ -176,19 +215,54 @@ function results(connection: Connection, startUrl: string, params: string[], sta
     };
 }
 
+/** The capability that decides each member of a request. */
+const CAPABILITY_OF: Record<string, string> = {q: "q", bbox: "bbox", datetime: "datetime", type: "type", ids: "ids", sortby: "sortby"};
+
 /**
  * Searches a catalog. The request is built in one place ({@link buildSearchUrl}) and refused before sending when invalid.
- * Pages are read lazily: iterate the result, or call `first()`. Parameters a server ignores are not detected here (layer 3 does that).
+ * Pages are read lazily: iterate the result, or call `first()`. A parameter the connection knows the server does not honour is handled
+ * by `options.onUnavailable` (see {@link SearchOptions}); a search never probes unless `options.verify` is set.
  */
 export function search(connection: Connection, catalog: Catalog | string, request: SearchRequest = {}, options: SearchOptions = {}): SearchResults {
     const itemsNotes: Note[] = [];
-    const built = buildSearchUrl(itemsUrlOf(connection, catalog, itemsNotes), request);
-    return results(connection, built.url, built.params.map(([k]) => k), {url: built.url, fetched: 0, pages: 0}, options);
+    const itemsUrl = itemsUrlOf(connection, catalog, itemsNotes);
+    buildSearchUrl(itemsUrl, request);                       // invalid input throws here, before anything else
+    const prepare = async (): Promise<Prepared> => {
+        const notes: Note[] = [];
+        const wanted = Object.keys(CAPABILITY_OF).filter((k) => (request as Record<string, unknown>)[k] !== undefined);
+        if (options.verify) {
+            const untested = wanted.map((k) => CAPABILITY_OF[k]!).filter((c) => (connection.capabilities[c]?.verified ?? "untested") === "untested");
+            if (untested.length) await probe(connection, catalog, [...new Set(untested)], options.signal ? {signal: options.signal} : {});
+        }
+        const policy = options.onUnavailable ?? "fail";
+        const blocked: {member: string; cap: Capability}[] = [];
+        for (const k of wanted) { const cap = connection.capabilities[CAPABILITY_OF[k]!]; if (isUnavailable(cap)) blocked.push({member: k, cap: cap!}); }
+        let sent: SearchRequest = request;
+        let local: LocalFilter | undefined;
+        if (blocked.length) {
+            if (policy === "fail") throw unavailableError(blocked[0]!.cap, blocked[0]!.member);
+            const names = blocked.map((b) => b.member);
+            sent = Object.fromEntries(Object.entries(request).filter(([k]) => !names.includes(k))) as SearchRequest;
+            for (const b of blocked) notes.push(skippedNote(b.cap));
+            if (policy === "local") local = localFilterOf(request, names);
+        }
+        let built = buildSearchUrl(itemsUrl, sent);
+        const profile = profileOf(connection);
+        if (profile?.request) {
+            const changed = profile.request({url: built.url, method: "GET"}, connection);
+            if (changed && changed.method === "GET" && changed.url !== built.url) {
+                notes.push(note("profile.request-changed", {profile: profile.name}));
+                built = {url: changed.url, params: built.params};
+            } else if (changed && changed.method !== "GET") notes.push(note("profile.request-unsupported", {profile: profile.name, method: changed.method}));
+        }
+        return {url: built.url, params: built.params.map(([k]) => k), notes: [...itemsNotes, ...notes], ...(local ? {local} : {})};
+    };
+    return results(connection, prepare, {url: itemsUrl, fetched: 0, pages: 0}, options);
 }
 
-/** Continues a search from a {@link Cursor}, which may come from an earlier session. */
+/** Continues a search from a {@link Cursor}, which may come from an earlier session. A cursor keeps the parameters that are applied locally. */
 export function resume(connection: Connection, cursor: Cursor, options: SearchOptions = {}): SearchResults {
-    return results(connection, cursor.url, [], cursor, options);
+    return results(connection, async () => ({url: cursor.url, params: [], notes: []}), cursor, options);
 }
 
 /** How a number of matching records was learned. */

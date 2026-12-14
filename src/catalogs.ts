@@ -1,5 +1,6 @@
 // Layer 2: catalogs. A Records server lists its catalogs as collections whose `itemType` is `record`.
-import {transportOf, type Connection} from "./connect.js";
+import type {Connection} from "./connect.js";
+import {transportOf} from "./state.js";
 import {getDocument} from "./document.js";
 import {RecordsError} from "./errors.js";
 import {findLinks, isRel, readLinks, resolveHref, selectLink, type Link} from "./links.js";
@@ -86,6 +87,7 @@ export function readCatalog(json: unknown, base: string, notes: Note[], landing:
 export async function catalogs(connection: Connection, options: CatalogsOptions = {}): Promise<CatalogList> {
     const t = transportOf(connection);
     const notes: Note[] = [];
+    const tol = connection.tolerance;
     const data = findLinks(connection.links, "data");
     const sel = selectLink(connection.links, "data") ?? selectLink(connection.links, "collections");
     let url: string | undefined = sel?.link.href ?? data[0]?.href ?? new URL("collections", connection.landingUrl.endsWith("/") ? connection.landingUrl : connection.landingUrl + "/").toString();
@@ -95,13 +97,15 @@ export async function catalogs(connection: Connection, options: CatalogsOptions 
     for (let page = 0; url && page < maxPages; page++) {
         if (seen.has(url)) break;
         seen.add(url);
-        const got: JsonResponse<unknown> = await getDocument<unknown>(t, url, options.signal ? {signal: options.signal} : {}, notes);
+        const got: JsonResponse<unknown> = await getDocument<unknown>(t, url, options.signal ? {signal: options.signal} : {}, notes, tol.includes("envelope.json-link"));
         const doc: unknown = got.data;
         const docUrl: string = got.response.url;
         const list = isObj(doc) && Array.isArray(doc.collections) ? doc.collections : Array.isArray(doc) ? doc : [];
         for (const c of list) {
             const types = isObj(c) ? typesOf(c.itemType) : [];
-            if (!types.includes("record")) {
+            const isRecord = tol.includes("itemtype.array") ? types.includes("record") : isObj(c) && c.itemType === "record";
+            if (isRecord && types.length > 1) notes.push(note("catalog.item-type-array", {catalog: (c as {id?: unknown}).id}));
+            if (!isRecord) {
                 if (isObj(c) && typeof c.id === "string") notes.push(note("catalog.skipped", {catalog: c.id, itemType: types[0] ?? null}));
                 continue;
             }
@@ -120,7 +124,7 @@ export async function getCatalog(connection: Connection, id: string, options: {s
     const t = transportOf(connection);
     const base = connection.landingUrl.endsWith("/") ? connection.landingUrl : connection.landingUrl + "/";
     const url = new URL(`collections/${encodeURIComponent(id)}`, base).toString();
-    const {data} = await getDocument<unknown>(t, url, options.signal ? {signal: options.signal} : {}, []);
+    const {data} = await getDocument<unknown>(t, url, options.signal ? {signal: options.signal} : {}, [], connection.tolerance.includes("envelope.json-link"));
     const cat = readCatalog(isObj(data) && data.id === undefined ? {...data, id} : data, url, [], connection.landingUrl);
     if (!cat) throw new RecordsError({code: "response.invalid-json", url, params: {reason: "not-a-collection"}});
     return cat;

@@ -7,19 +7,10 @@ import {dirname, join} from "node:path";
 import {fileURLToPath} from "node:url";
 import {catalogs, connect, count, getRecord, search} from "../lib/index.js";
 import {recordFetch} from "../lib/testing/index.js";
+import {SERVERS} from "./servers.mjs";
 
 const out = join(dirname(fileURLToPath(import.meta.url)), "..", "test", "fixtures", "scenarios");
 mkdirSync(out, {recursive: true});
-export const SERVERS = {
-    pygeoapi: {url: "https://demo.pygeoapi.io/master/"},
-    pycsw: {url: "https://demo.pycsw.org/gisdata/"},
-    cubewerx: {url: "https://test.cubewerx.com/cubewerx/cubeserv/default/ogcapi/catalogues/"},
-    geonetwork5: {url: "https://geocat-live-next-mvp.geocat.live/catalogue/ogcapi-records/"},
-    archub: {url: "https://hub.arcgis.com/api/search/v1/"},
-    wis2gdc: {url: "https://wis2-gdc.weather.gc.ca/"},
-    "local-pygeoapi": {url: "http://localhost:8080/open/pygeoapi/"},
-    "local-pycsw": {url: "http://localhost:8080/open/pycsw/"},
-};
 const wanted = process.argv.slice(2);
 for (const [name, {url}] of Object.entries(SERVERS)) {
     if (wanted.length && !wanted.includes(name)) continue;

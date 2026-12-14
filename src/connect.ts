@@ -1,9 +1,13 @@
 // Layer 2: connecting. `connect` takes a URL a person pasted and finds the landing page of a server, reads its conformance, and
 // says what kind of API it is. It does not probe behaviour (that is layer 3).
+import {declaredCapabilities, type Capability} from "./capabilities.js";
 import {getDocument} from "./document.js";
 import {RecordsError} from "./errors.js";
 import {readLinks, selectLink, type Link} from "./links.js";
 import {note, type Note} from "./notes.js";
+import type {Profile} from "./profile.js";
+import {attachProfile, attachTransport} from "./state.js";
+import {enabledTolerances, type ToleranceSetting} from "./tolerance.js";
 import {createTransport, type Transport, type TransportOptions} from "./transport.js";
 
 /** What kind of API a landing page describes. */
@@ -31,6 +35,10 @@ export interface ConformanceGroups {
 export interface ConnectOptions extends TransportOptions {
     /** Ask for `f=json` when a server answers a landing page with something other than JSON. Default true. */
     formatFallback?: boolean;
+    /** What to accept beyond the strict standard reading: `true` (default) for every entry of {@link TOLERANCES}, `false` for none, or a list of ids. */
+    tolerance?: ToleranceSetting;
+    /** A vendor profile to apply (`ogc-records-finder/profiles`). Detection never selects one: the application does. */
+    profile?: Profile;
 }
 
 /** An open connection to a server. The data members are plain JSON; the transport is attached out of sight. */
@@ -51,22 +59,14 @@ export interface Connection {
     conformance: ConformanceGroups;
     /** A catalog the given URL pointed at (an `items` URL or a catalog URL), to be searched without listing. */
     preselected?: string;
+    /** What the server can do: declared by its conformance, and verified by {@link probe}. Keyed by capability name. */
+    capabilities: Record<string, Capability>;
+    /** The ids of the tolerances that are on for this connection. */
+    tolerance: string[];
+    /** The name of the profile applied, when one was chosen. */
+    profile?: string;
     /** What the library did or found while connecting. */
     notes: Note[];
-}
-
-const TRANSPORT = Symbol.for("ogc-records-finder.transport");
-
-/** @internal The transport attached to a connection. Throws when the object is not one made by {@link connect}. */
-export function transportOf(connection: Connection): Transport {
-    const t = (connection as unknown as Record<symbol, Transport | undefined>)[TRANSPORT];
-    if (!t) throw new RecordsError({code: "request.invalid", params: {field: "connection", reason: "not-a-connection"}});
-    return t;
-}
-
-/** @internal Attaches a transport to a connection, out of sight of JSON and `Object.keys`. */
-export function attachTransport(connection: Connection, transport: Transport): void {
-    Object.defineProperty(connection, TRANSPORT, {value: transport, enumerable: false});
 }
 
 /** Groups declared conformance classes by the standard they belong to. Matching ignores `http` against `https` and `catalog` against `catalogue`. */
@@ -138,16 +138,16 @@ export function landingFromUrl(url: string): LandingParts {
     return {landing: u.toString(), derived: false};
 }
 
-async function getJson(t: Transport, url: string, opts: ConnectOptions, notes: Note[], what: string): Promise<{data: unknown; url: string}> {
+async function getJson(t: Transport, url: string, opts: ConnectOptions, notes: Note[], what: string, tol: readonly string[]): Promise<{data: unknown; url: string}> {
     try {
-        const r = await getDocument(t, url, {}, notes);
+        const r = await getDocument(t, url, {}, notes, tol.includes("envelope.json-link"));
         return {data: r.data, url: r.response.url === url || !r.response.url ? url : r.response.url};
     } catch (e) {
-        const retry = opts.formatFallback !== false && e instanceof RecordsError && (e.code === "response.not-json" || e.code === "response.invalid-json");
+        const retry = opts.formatFallback !== false && tol.includes("format.fallback") && e instanceof RecordsError && (e.code === "response.not-json" || e.code === "response.invalid-json");
         if (!retry) throw e;
         const u = new URL(url);
         u.searchParams.set("f", "json");
-        const r = await getDocument(t, u.toString(), {}, notes);
+        const r = await getDocument(t, u.toString(), {}, notes, tol.includes("envelope.json-link"));
         notes.push(note("connect.format-fallback", {document: what, url: u.toString()}));
         return {data: r.data, url: u.toString()};
     }
@@ -161,14 +161,15 @@ export async function connect(url: string, options: ConnectOptions = {}): Promis
     const {landing, derived, preselected} = landingFromUrl(url);
     const transport = createTransport(landing, options);
     const notes: Note[] = [];
+    const tol = enabledTolerances(options.tolerance);
     let got: {data: unknown; url: string};
     try {
-        got = await getJson(transport, landing, options, notes, "landing");
+        got = await getJson(transport, landing, options, notes, "landing", tol);
     } catch (e) {
         // Some servers answer only one of `/x` and `/x/`.
-        if (e instanceof RecordsError && e.code === "http.not-found") {
+        if (e instanceof RecordsError && e.code === "http.not-found" && tol.includes("trailing-slash")) {
             const alt = landing.endsWith("/") ? landing.slice(0, -1) : landing + "/";
-            got = await getJson(transport, alt, options, notes, "landing");
+            got = await getJson(transport, alt, options, notes, "landing", tol);
             notes.push(note("connect.trailing-slash", {used: alt}));
         } else throw e;
     }
@@ -181,7 +182,7 @@ export async function connect(url: string, options: ConnectOptions = {}): Promis
         const link = selectLink(links, "conformance");
         const target = link?.link.href ?? new URL("conformance", got.url.endsWith("/") ? got.url : got.url + "/").toString();
         try {
-            const c = await getJson(transport, target, options, notes, "conformance");
+            const c = await getJson(transport, target, options, notes, "conformance", tol);
             const cd = c.data as Record<string, unknown> | undefined;
             classes = Array.isArray(cd?.conformsTo) ? cd!.conformsTo : undefined;
             if (!classes) notes.push(note("connect.conformance-empty", {url: target}));
@@ -194,12 +195,22 @@ export async function connect(url: string, options: ConnectOptions = {}): Promis
     if (conformance.all.length === 0 && !notes.some((n) => n.code.startsWith("connect.conformance"))) notes.push(note("connect.conformance-empty"));
 
     const conn: Connection = {
-        landingUrl: got.url, kind: detectKind(doc, conformance), conformance, links, notes,
+        landingUrl: got.url, kind: detectKind(doc, conformance), conformance, links, notes, capabilities: declaredCapabilities({conformance}), tolerance: tol,
         ...(derived ? {givenUrl: url} : {}),
         ...(typeof doc.title === "string" ? {title: doc.title} : {}),
         ...(typeof doc.description === "string" ? {description: doc.description} : {}),
         ...(preselected ? {preselected} : {}),
     };
     attachTransport(conn, transport);
+    if (options.profile) {
+        const p = options.profile;
+        attachProfile(conn, p);
+        conn.profile = p.name;
+        notes.push(note("profile.selected", {profile: p.name}));
+        for (const [name, cap] of Object.entries(p.capabilities?.(conn) ?? {})) {
+            if (name.startsWith(`vendor:${p.name}/`)) conn.capabilities[name] = {...cap, name};
+            else notes.push(note("profile.capability-ignored", {profile: p.name, capability: name}));
+        }
+    }
     return conn;
 }
