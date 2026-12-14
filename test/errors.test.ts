@@ -28,7 +28,7 @@ describe("RecordsError", () => {
 
     it("the list of codes is stable and dotted (an application switches on these)", () => {
         expect([...ERROR_CODES]).toEqual(["aborted", "timeout", "network.failed", "http.unauthorized", "http.forbidden", "http.not-found",
-            "http.rate-limited", "http.error", "response.not-json", "response.invalid-json", "request.invalid"]);
+            "http.rate-limited", "http.error", "response.not-json", "response.invalid-json", "request.invalid", "unavailable"]);
     });
 });
 

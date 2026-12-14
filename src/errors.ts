@@ -9,11 +9,12 @@
  * - `response.not-json`: a success status, but the body is not JSON (HTML, XML or text).
  * - `response.invalid-json`: the body says it is JSON and does not parse.
  * - `request.invalid`: the request was refused before it was sent, because an input is not valid.
+ * - `unavailable`: a parameter the request needs is not honoured by this server (ignored, refused or failing), and the caller asked to fail. `params` has `capability`, `declared`, `verified` and `evidence`.
  */
 export const ERROR_CODES = [
     "aborted", "timeout", "network.failed",
     "http.unauthorized", "http.forbidden", "http.not-found", "http.rate-limited", "http.error",
-    "response.not-json", "response.invalid-json", "request.invalid",
+    "response.not-json", "response.invalid-json", "request.invalid", "unavailable",
 ] as const;
 
 /** One of the {@link ERROR_CODES}. Later versions may add codes; handle unknown ones as a general failure. */

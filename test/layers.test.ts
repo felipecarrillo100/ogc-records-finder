@@ -20,6 +20,10 @@ describe("layers", () => {
         const offenders = all.filter((f) => !relative(src, f).startsWith("resolver/")).filter((f) => importsOf(f).some((i) => i.startsWith("resolver/")));
         expect(offenders.map((f) => relative(src, f))).toEqual([]);
     });
+    it("nothing outside the profiles imports them", () => {
+        const offenders = all.filter((f) => !relative(src, f).startsWith("profiles/")).filter((f) => importsOf(f).some((i) => i.startsWith("profiles/")));
+        expect(offenders.map((f) => relative(src, f))).toEqual([]);
+    });
     it("the resolver is pure: it imports only notes, links and the record's type", () => {
         const allowed = new Set(["notes.ts", "links.ts", "record.ts"]);
         const bad: string[] = [];

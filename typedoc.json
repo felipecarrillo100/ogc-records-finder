@@ -3,6 +3,7 @@
   "entryPoints": [
     "src/index.ts",
     "src/resolver/index.ts",
+    "src/profiles/index.ts",
     "src/testing/index.ts"
   ],
   "out": "build/docs",
