@@ -313,6 +313,110 @@ status
 text
 url
 
+## ogc-records-finder/resolver
+type AccessEntry
+type AccessGroup
+type AccessKind
+type AccessOption
+type AccessResult
+type AccessRole
+type AccessSource
+type Classification
+type Confidence
+type Evidence
+type EvidenceStep
+type Grouped
+type LinkInput
+type ResolveOptions
+type Usability
+type ValidateOptions
+type Validation
+function classifyLink
+function groupAccess
+function relName
+function resolveAccess
+function usability
+function validate
+
+### AccessEntry
+option
+record
+
+### AccessGroup
+base
+kind
+members
+
+### AccessOption
+confidence
+format?
+how
+href
+kind
+notes
+reason?
+recordAlternate
+role
+service?
+source
+title?
+usable
+
+### AccessResult
+alternates
+options
+skipped
+
+### AccessSource
+at
+from
+rel?
+type?
+
+### Classification
+confidence
+format?
+how
+kind
+role
+service?
+
+### Evidence
+detail
+step
+
+### Grouped
+groups
+ungrouped
+
+### LinkInput
+href
+rel?
+title?
+type?
+
+### ResolveOptions
+includeAlternates?
+pageOrigin?
+propertyUrls?
+
+### Usability
+reason?
+usable
+
+### ValidateOptions
+fetch?
+signal?
+
+### Validation
+allowOrigin?
+contentLength?
+contentType?
+method
+notes
+reachable
+status?
+
 ## ogc-records-finder/testing
 type FeatureTrim
 type Fixture

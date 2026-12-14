@@ -12,3 +12,7 @@ All notable changes to `ogc-records-finder` are written here. Versions `0.x.x` a
 - The request builder `buildSearchUrl` refuses invalid input (`request.invalid`) before anything is sent.
 - Field tolerance read by the core: an envelope with a `jsonLink` is followed once (GeoNetwork 5), `f=json` is retried when a landing page is not JSON, and a landing page that answers only with or without a trailing slash is found. Each is a note.
 - Docs: `concepts` and `searching`, compiled by the test suite. The API surface is recorded in `api/ogc-records-finder.api.txt`.
+- Access resolver (Phase 3), at `ogc-records-finder/resolver`: `resolveAccess` turns a record's links (and, when asked, members of `properties`) into ranked access options with `kind`, `role`, `format`, evidence (`how`), `confidence`, `usable` with a `reason`, and `recordAlternate`; `classifyLink`, `usability`, `groupAccess` and an opt-in `validate`. Pure and offline; the core never imports it.
+- A gold set of 984 reviewed links (203 groups) from MapEvolution's corpus and our own recordings (`test/fixtures/gold/links.jsonl`, built by `scripts/build-gold-set.mjs`), used as the resolver's test oracle. Labelled group by group, not link by link; `label2` waits for a second reviewer.
+- Fixed (Phase 2 code): `readLinks` resolved a Windows path or a connection string against the page URL and invented an address; such values are now kept as sent.
+- Docs: `access`.

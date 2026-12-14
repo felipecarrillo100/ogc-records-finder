@@ -28,8 +28,11 @@ export function mediaType(type: string | undefined): string | undefined {
     return type ? type.split(";")[0]!.trim().toLowerCase() : undefined;
 }
 
-/** Resolves `href` against `base`. Returns `href` unchanged when it cannot be resolved. */
+/** Resolves `href` against `base`. Returns `href` unchanged when it cannot be resolved, or when it is plainly not a URL reference (a Windows path, a connection string). */
 export function resolveHref(href: string, base: string): string {
+    // A Windows path (`\\server\share\x.shp`, `C:\data\x.shp`) or a connection string (`Server=x; Service=y`) is not a relative reference:
+    // resolving it would invent an address the record never had. It is kept as sent.
+    if (/^\\|^[a-z]:[\\/]/i.test(href) || /^[A-Za-z][\w ]*=[^/]*;/.test(href)) return href;
     try {
         return new URL(href, base).toString();
     } catch {
