@@ -5,11 +5,12 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
-export const RECORDINGS = join(here, "recordings");
+// SPIKE_OUT lets a run write elsewhere (the local test bed writes to recordings-local).
+export const RECORDINGS = process.env.SPIKE_OUT ? join(here, process.env.SPIKE_OUT) : join(here, "recordings");
 
 // Servers come from the official implementations list of opengeospatial/ogcapi-records,
 // plus the WIS2 Global Discovery Catalogue. Our own choice, independent of any client's list.
-export const SERVERS = {
+const PUBLIC = {
   pygeoapi: "https://demo.pygeoapi.io/master",
   pycsw: "https://demo.pycsw.org/gisdata",
   cubewerx: "https://test.cubewerx.com/cubewerx/cubeserv/default/ogcapi/catalogues",
@@ -18,6 +19,15 @@ export const SERVERS = {
   archub: "https://hub.arcgis.com/api/search/v1",
   wis2gdc: "https://wis2-gdc.weather.gc.ca",
 };
+
+// The local test bed (testbed/): run `npm run testbed:up` first. With SPIKE_LOCAL=1 the spikes target only the local servers,
+// and SPIKE_OUT=recordings-local keeps their recordings apart from the public ones.
+const LOCAL = {
+  // Through the proxy's `open` behaviour: the servers are configured with a placeholder base URL that the proxy swaps, so links work.
+  "pygeoapi-local": "http://localhost:8080/open/pygeoapi",
+  "pycsw-local": "http://localhost:8080/open/pycsw",
+};
+export const SERVERS = process.env.SPIKE_LOCAL ? LOCAL : PUBLIC;
 
 const KEEP_HEADERS = [
   "content-type", "content-length", "link", "access-control-allow-origin", "access-control-expose-headers",

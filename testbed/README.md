@@ -18,4 +18,11 @@ Behaviours (`proxy/server.mjs`): `open`, `basic` (`test:secret`), `bearer` (`tes
 
 The proxy runs on its own (`PORT=8080 node testbed/proxy/server.mjs`, with `UPSTREAMS` and `PLACEHOLDERS`), which is how its behaviours are tested without Docker.
 
-**Status (Phase 0):** the proxy is verified against a stand-in upstream. The `docker compose` file and the two server configurations are written from the projects' documentation and **not yet verified**: the first start needs checking, and image tags pinned here once they work.
+**Status:** verified on 2026-12-13 with Docker 29.6.1 on Apple silicon. The images are pinned by digest in `docker-compose.yml`: pygeoapi (built 2026-12-12, TinyDB 3.15.2) and pycsw (3.0 development, built 2026-12-12, SQLAlchemy 1.4.54; amd64 only, so it runs emulated on Apple silicon and starts in about 10 seconds). Findings: `docs/research/s6-local-servers.md`.
+
+Things the first start taught us, kept here so nobody rediscovers them:
+- pygeoapi opens its TinyDB file for **writing**, so it gets a copy in a volume (`pygeoapi-data`), never the committed seed file.
+- pygeoapi's `q` searches the property `_metadata-anytext` (its own loader adds it); the seed adds it, or `q` finds nothing.
+- The pycsw tools live in `/venv/bin/`, and its SQLite volume must be writable by the image's own user (the loader runs as root and opens the permissions).
+- Both servers are configured with a placeholder base URL (`http://pygeoapi.upstream`, `http://pycsw.upstream`); **always reach them through the proxy**, whose `open` behaviour swaps the placeholder for the real address. Directly (ports 5001 and 8001) their links point at the placeholder.
+- pycsw's `datetime` filter finds nothing on the seed: the seed is Dublin Core, which has no temporal extent. Loading ISO 19139 records would be needed to test it.
