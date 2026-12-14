@@ -18,6 +18,8 @@ export interface LocalFilter {
     ids?: string[];
     /** Sort the page by these keys. */
     sortby?: SortKey[];
+    /** A CQL2 filter (an `ogc-cql2` tree, plain JSON) evaluated on each record of the page. */
+    filter?: unknown;
 }
 
 function boxOf(g: unknown): [number, number, number, number] | undefined {
@@ -53,6 +55,7 @@ export function localFilterOf(request: SearchRequest, names: readonly string[]):
     if (names.includes("type") && request.type !== undefined) f.type = list(request.type);
     if (names.includes("ids") && request.ids !== undefined) f.ids = list(request.ids);
     if (names.includes("sortby") && request.sortby !== undefined) f.sortby = Array.isArray(request.sortby) ? request.sortby : [request.sortby];
+    if (names.includes("filter") && request.filter !== undefined) f.filter = request.filter;
     return f;
 }
 

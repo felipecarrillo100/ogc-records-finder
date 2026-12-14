@@ -39,7 +39,7 @@ The results are kept in `connection.capabilities`, so they are plain data that c
 | Value | What happens when a capability is known not to work |
 |---|---|
 | `"fail"` (default) | The call throws a `RecordsError` with code `unavailable`; `params` say which capability, what the server declared, what was verified and the evidence. |
-| `"skip"` | The parameter is left out and the page carries the note `page.capability-skipped`. |
+| `"skip"` | The parameter is left out and the page carries the note `request.parameter-skipped`. |
 | `"local"` | The parameter is left out of the request and applied to the page that came back, in the library. The page carries `page.filtered-locally` with the counts before and after. |
 
 Local filtering is **this page only**. Totals (`numberMatched`), paging and `limit` are the server's and are not adjusted; a page may come back
@@ -88,5 +88,5 @@ show(suggestProfiles(conn).map((p) => p.name), conn.profile);
 ## Notes this layer adds
 
 `profile.selected`, `profile.capability-ignored`, `profile.request-changed`, `profile.request-unsupported`, `profile.record-changed`,
-`page.capability-skipped`, `page.filtered-locally`, `page.next-foreign-origin`, `record.date-from-epoch`, `record.date-not-understood`,
+`request.parameter-skipped`, `page.filtered-locally`, `page.next-foreign-origin`, `record.date-from-epoch`, `record.date-not-understood`,
 `record.time-null-interval`, `record.time-not-understood`, `catalog.item-type-array`, `connect.format-fallback`, `connect.trailing-slash`.

@@ -1,6 +1,7 @@
 ## ogc-records-finder
 type Bbox
 type BodyKind
+type BoxRewrite
 type BuiltRequest
 type Capability
 type CapabilityName
@@ -15,6 +16,11 @@ type Count
 type Cursor
 const ERROR_CODES
 type ErrorCode
+const FILTER_CAPABILITIES
+type FacetDefinition
+type FacetList
+type FilterText
+type FilterTextOptions
 const JSON_TYPES
 type JsonResponse
 type LandingParts
@@ -23,6 +29,7 @@ type LocalFilter
 type MissingCounts
 type Note
 const PROBED
+const PROBED_FILTER
 type Page
 type PageTotals
 type ProbeOptions
@@ -30,6 +37,7 @@ type ProblemDetails
 type Profile
 type ProfileRequest
 type ProfileResolveDefaults
+type PropertyKind
 type RecordGeometry
 type RecordItem
 type RecordTime
@@ -37,6 +45,9 @@ class RecordsError
 type RecordsErrorData
 type RequestOptions
 type RequestPlan
+type SchemaDocument
+type SchemaOptions
+type SchemaProperty
 type SearchOptions
 type SearchRequest
 type SearchResults
@@ -54,6 +65,7 @@ type TransportOptions
 type TransportResponse
 type Verified
 function applyLocal
+function bboxAsPolygon
 function buildSearchUrl
 function catalogs
 function checkBbox
@@ -64,6 +76,9 @@ function createTransport
 function curlFor
 function declaredCapabilities
 function enabledTolerances
+function facets
+function filterRecords
+function filterToText
 function findLinks
 function formatDatetime
 function getCatalog
@@ -76,16 +91,24 @@ function isUnavailable
 function landingFromUrl
 function mediaType
 function note
+function operatorsOf
 function probe
 function profileResolveDefaults
+function queryables
 function readCatalog
 function readLinks
 function readRecord
+function readSchemaProperties
 function readTime
 function resolveHref
 function resume
 function search
 function selectLink
+function sortables
+
+### BoxRewrite
+changed
+text
 
 ### BuiltRequest
 params
@@ -167,6 +190,28 @@ local?
 pages
 url
 
+### FacetDefinition
+bucketCount?
+id
+original
+property?
+sortedBy?
+type
+
+### FacetList
+available
+facets
+notes
+url
+
+### FilterText
+notes
+text
+
+### FilterTextOptions
+bboxAsPolygon?
+queryables?
+
 ### JsonResponse
 data
 response
@@ -187,6 +232,7 @@ type?
 ### LocalFilter
 bbox?
 datetime?
+filter?
 ids?
 q?
 sortby?
@@ -318,6 +364,27 @@ signal?
 atServer
 here
 
+### SchemaDocument
+available
+notes
+original?
+properties
+title?
+url
+
+### SchemaOptions
+signal?
+
+### SchemaProperty
+description?
+enum?
+format?
+kind
+name
+role?
+title?
+type?
+
 ### SearchOptions
 maxPages?
 maxRecords?
@@ -329,6 +396,8 @@ verify?
 bbox?
 datetime?
 externalIds?
+filter?
+filterText?
 ids?
 limit?
 properties?

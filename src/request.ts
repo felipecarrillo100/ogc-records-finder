@@ -1,5 +1,6 @@
 // Layer 2: building a search request. One place builds the query string; no other code appends to a URL by hand.
 // Only what the standard defines is sent (Part 1, Record Core Query Parameters). Invalid input is refused before a request goes out.
+import type {Cql2Filter} from "ogc-cql2";
 import {RecordsError} from "./errors.js";
 
 /** A bounding box: `[west, south, east, north]`, or six numbers with heights. West may be larger than east (a box across the antimeridian). */
@@ -37,6 +38,10 @@ export interface SearchRequest {
     externalIds?: string | string[];
     /** Equality on a property, such as `{language: "en"}`. */
     properties?: Record<string, string | number | boolean>;
+    /** A CQL2 filter as a tree of `ogc-cql2` (a `Cql2Filter`). It is written as CQL2-text and sent with `filter-lang=cql2-text`. Needs the optional `ogc-cql2` package. */
+    filter?: Cql2Filter;
+    /** A CQL2-text filter you wrote yourself. It is sent as is with `filter-lang=cql2-text`. Do not combine it with `filter`. */
+    filterText?: string;
     /** Sort keys. */
     sortby?: SortKey | SortKey[];
     /** The page size. A positive integer; servers may return fewer. */
@@ -125,6 +130,12 @@ export function buildSearchUrl(itemsUrl: string, request: SearchRequest = {}): B
             if (!k.trim() || RESERVED.has(k.toLowerCase())) throw invalid("properties", "reserved-or-empty-name", k);
             params.push([enc(k), enc(String(v))]);
         }
+    }
+    if (request.filter !== undefined && request.filterText !== undefined) throw invalid("filter", "filter-and-filterText");
+    if (request.filter !== undefined && !(typeof request.filter === "boolean" || (typeof request.filter === "object" && request.filter !== null && !Array.isArray(request.filter)))) throw invalid("filter", "not-a-filter", request.filter);
+    if (request.filterText !== undefined) {
+        if (typeof request.filterText !== "string" || !request.filterText.trim()) throw invalid("filterText", "empty");
+        params.push(["filter", enc(request.filterText)], ["filter-lang", "cql2-text"]);
     }
     if (request.sortby !== undefined) {
         const keys = Array.isArray(request.sortby) ? request.sortby : [request.sortby];
