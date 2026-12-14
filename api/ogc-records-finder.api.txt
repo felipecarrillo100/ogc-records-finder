@@ -17,8 +17,10 @@ type Cursor
 const ERROR_CODES
 type ErrorCode
 const FILTER_CAPABILITIES
+type FacetBucket
 type FacetDefinition
 type FacetList
+type FacetResult
 type FilterText
 type FilterTextOptions
 const JSON_TYPES
@@ -96,6 +98,7 @@ function probe
 function profileResolveDefaults
 function queryables
 function readCatalog
+function readFacetResults
 function readLinks
 function readRecord
 function readSchemaProperties
@@ -190,6 +193,12 @@ local?
 pages
 url
 
+### FacetBucket
+count
+max?
+min?
+value
+
 ### FacetDefinition
 bucketCount?
 id
@@ -203,6 +212,14 @@ available
 facets
 notes
 url
+
+### FacetResult
+buckets
+id
+more?
+original
+property?
+type
 
 ### FilterText
 notes
@@ -249,6 +266,7 @@ params?
 
 ### Page
 curl
+facets?
 missing
 next
 notes

@@ -1,8 +1,7 @@
 {
   "name": "ogc-records-finder",
-  "version": "0.0.1",
-  "private": true,
-  "description": "Read-only OGC API \u2013 Records client for web map applications: discover catalogs, search and count records, filter with CQL2, and turn record links into ranked access options, with every server difference reported, not hidden",
+  "version": "0.1.0",
+  "description": "Read-only OGC API – Records client for web map applications: discover catalogs, search and count records, filter with CQL2, and turn record links into ranked access options, with every server difference reported, not hidden",
   "keywords": [
     "ogc",
     "ogc-api",
@@ -39,6 +38,10 @@
     "docs/access.md",
     "docs/capabilities.md",
     "docs/filtering.md",
+    "docs/troubleshooting.md",
+    "docs/compatibility.md",
+    "docs/security.md",
+    "docs/authentication.md",
     "README.md",
     "CHANGELOG.md",
     "LICENSE",
